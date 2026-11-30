@@ -58,6 +58,7 @@ up in the app under **Tools → Connections** (HydraOps 0.1.45 or newer).
 |---|---|---|
 | [blenderlab](presets/blenderlab/) | The official Blender Lab server: code, scene and file summaries, API and manual search, captures, renders | `uvx` (from git) |
 | [comfyui](presets/comfyui/) | The official Comfy server for your local ComfyUI: validate and run workflows, follow the job (images, video, audio, 3D) | `uvx` |
+| [context7](presets/context7/) | Up-to-date documentation and code examples of libraries, through Context7's server; a key is optional | a URL (nothing to install) |
 | [documents](presets/documents/) | Web pages, PDFs and Office files as Markdown | `uvx` |
 | [playwright](presets/playwright/) | A real browser: pages with JavaScript, clicks, forms, screenshots | `npx` |
 | [unity](presets/unity/) | Unity's own server for a Unity 6 editor: scenes, objects, materials, packages, captures, tests, builds; C# in the editor always asks | `unity` (the Unity CLI) |
@@ -68,7 +69,10 @@ version pinned, what it needs on the computer, and what each of its tools does
 (`toolRisk`: `neutral`, `read`, `acts`, `both`, or `approve` for a tool whose every call
 waits for the user, such as code run inside the application). That classification is what lets
 HydraOps run read-only tools freely and hold the ones that act for approval only when
-they should be. `README.md` next to it explains the choices. See
+they should be. A preset never carries a key: it names the ones the connection takes
+(`secrets`, each used as `{{secret:NAME}}` in a header, an argument or a variable), the user
+types the key in the connection's card and HydraOps keeps it in its encrypted key store.
+`README.md` next to it explains the choices. See
 [the HydraOps manual](https://github.com/TraX22/HydraOps/blob/main/docs/en/09-tools.md#connections-ready-made-mcp-servers).
 
 ## Format
