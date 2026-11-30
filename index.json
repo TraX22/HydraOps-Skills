@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-30T13:51:58.963Z",
+  "generatedAt": "2026-11-30T16:05:43.648Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -849,6 +849,36 @@
           "path": "preset.json",
           "sha256": "04819a5905e224a8e62332a7649af34efc2b504f506eeb13e6896bdcfb07cfb1",
           "size": 8336
+        }
+      ]
+    }
+  ],
+  "addons": [
+    {
+      "name": "current-time",
+      "title": "Current time",
+      "description": "Tells the agent the current date and time, in the computer's timezone or in one you name. A small add-on to read before writing your own.",
+      "version": "1.0.0",
+      "author": "HydraOps",
+      "license": "Apache-2.0",
+      "tools": {
+        "current_time": "neutral"
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "9cd5acff2bf31988468400cd878a038d4cc53fb86ce867777e891e9abab912cc",
+          "size": 613
+        },
+        {
+          "path": "addon.json",
+          "sha256": "34b1b11c3e7c6789be540dd8316a2d150abc2012bb0c8cbde9684fa15eb39110",
+          "size": 350
+        },
+        {
+          "path": "index.ts",
+          "sha256": "5bfdf68e94ea3b0fb18dafb77faf2df5481e911a89d68355a67de38c4e913e1f",
+          "size": 1086
         }
       ]
     }
