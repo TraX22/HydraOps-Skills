@@ -11,13 +11,14 @@
 
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, sep } from "node:path";
+import { builtinModules } from "node:module";
+import { dirname, join, posix, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "index.json");
 // Top-level folders that are not skills.
-const IGNORED_DIRS = new Set(["scripts", "img", "node_modules", "presets"]);
+const IGNORED_DIRS = new Set(["scripts", "img", "node_modules", "presets", "addons"]);
 // Connection presets live in presets/<name>/ (preset.json + README.md).
 const PRESETS_DIR = join(ROOT, "presets");
 const PRESET_FILES = new Set(["preset.json", "README.md"]);
@@ -251,6 +252,127 @@ for (const folder of presetDirs) {
   });
 }
 
+// ── Add-ons ──
+// An add-on is CODE: a folder in addons/<name>/ with an addon.json (what it is and what each
+// of its tools does) and an index.ts or index.js that exports the tools. HydraOps shows all of
+// it to the user before installing, installs it switched off, and holds the code to the file.
+// Fails when: addon.json is missing, not JSON, or lacks a field; `name` differs from the
+// folder; a tool has no valid name or class; a file is not .ts / .js / .mjs / .json / .md or
+// sits more than three folders deep; the add-on is too large; or its code imports anything
+// other than zod, what Node.js brings, and its own files.
+const ADDONS_DIR = join(ROOT, "addons");
+const ADDON_NAME_RE = /^[a-z0-9]+(?:[_-][a-z0-9]+)*$/;
+const ADDON_TOOL_RE = /^[a-z][a-z0-9_]{1,63}$/;
+const ADDON_SEGMENT_RE = /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$/;
+const ADDON_EXTENSIONS = new Set([".ts", ".js", ".mjs", ".json", ".md"]);
+const ADDON_LIMITS = { maxFiles: 40, maxFileBytes: 256 * 1024, maxTotalBytes: 1024 * 1024 };
+const NODE_BUILTINS = new Set(builtinModules.filter((m) => !m.startsWith("_")));
+
+function withoutComments(src) {
+  let out = "";
+  let i = 0;
+  while (i < src.length) {
+    const c = src[i], n = src[i + 1];
+    if (c === "/" && n === "/") { while (i < src.length && src[i] !== "\n") i++; continue; }
+    if (c === "/" && n === "*") { i += 2; while (i < src.length && !(src[i] === "*" && src[i + 1] === "/")) i++; i += 2; continue; }
+    if (c === '"' || c === "'") {
+      const q = c; out += c; i++;
+      while (i < src.length && src[i] !== q && src[i] !== "\n") { if (src[i] === "\\") out += src[i++]; out += src[i++] ?? ""; }
+      out += src[i++] ?? "";
+      continue;
+    }
+    out += c; i++;
+  }
+  return out;
+}
+
+/** The imports an add-on cannot have: a package other than zod, or a path outside its folder. */
+function badImports(rel, text) {
+  const bad = [];
+  const src = withoutComments(text);
+  const literal = /(?:\bfrom\s*|\bimport\s*|\bimport\s*\(\s*|\brequire\s*\(\s*)(["'])([^"'\n]{1,300})\1/g;
+  for (let m = literal.exec(src); m; m = literal.exec(src)) {
+    const spec = m[2];
+    if (spec.startsWith(".")) {
+      const target = posix.normalize(posix.join(posix.dirname(rel), spec));
+      if (target.startsWith("..") || posix.isAbsolute(target)) bad.push(spec);
+      continue;
+    }
+    if (spec.startsWith("/") || /^[A-Za-z]:/.test(spec) || spec.startsWith("file:")) { bad.push(spec); continue; }
+    if (spec.startsWith("node:") || NODE_BUILTINS.has(spec) || NODE_BUILTINS.has(spec.split("/")[0])) continue;
+    if (spec === "zod" || spec.startsWith("zod/")) continue;
+    bad.push(spec);
+  }
+  if (/\b(import|require)\s*\(\s*(?!["'])/.test(src)) bad.push("a module whose name is computed");
+  return bad;
+}
+
+const addons = [];
+let addonDirs = [];
+try {
+  addonDirs = readdirSync(ADDONS_DIR, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+} catch {
+  // no addons folder
+}
+for (const folder of addonDirs) {
+  const dir = join(ADDONS_DIR, folder);
+  const where = `addons/${folder}`;
+  let manifest;
+  try {
+    manifest = JSON.parse(readFileSync(join(dir, "addon.json"), "utf8"));
+  } catch {
+    errors.push(`${where}: missing or invalid addon.json`);
+    continue;
+  }
+  if (manifest.schema !== 1) errors.push(`${where}: schema must be 1`);
+  if (manifest.name !== folder) errors.push(`${where}: name "${manifest.name}" does not match the folder`);
+  if (!ADDON_NAME_RE.test(folder) || folder.length > 64) errors.push(`${where}: invalid name`);
+  for (const key of ["title", "description", "author", "license"]) {
+    if (typeof manifest[key] !== "string" || !manifest[key].trim()) errors.push(`${where}: ${key} is missing`);
+  }
+  if (typeof manifest.version !== "string" || !/^\d+\.\d+\.\d+$/.test(manifest.version)) errors.push(`${where}: version must look like 1.0.0`);
+  if (manifest.homepage !== undefined && !(typeof manifest.homepage === "string" && manifest.homepage.startsWith("https://"))) errors.push(`${where}: homepage must be https`);
+  const tools = manifest.tools && typeof manifest.tools === "object" && !Array.isArray(manifest.tools) ? manifest.tools : {};
+  if (!Object.keys(tools).length) errors.push(`${where}: tools names no tool`);
+  if (Object.keys(tools).length > 40) errors.push(`${where}: more than 40 tools`);
+  for (const [tool, cls] of Object.entries(tools)) {
+    if (!ADDON_TOOL_RE.test(tool)) errors.push(`${where}: the tool name "${tool}" is not valid`);
+    if (!TOOL_CLASSES.has(cls)) errors.push(`${where}: tools.${tool} is "${cls}"`);
+  }
+  const files = [];
+  let total = 0;
+  for (const full of listFiles(dir)) {
+    const rel = relative(dir, full).split(sep).join("/");
+    const parts = rel.split("/");
+    const ext = posix.extname(rel).toLowerCase();
+    if (parts.length > 4 || parts.some((p) => !ADDON_SEGMENT_RE.test(p) || p.includes("..") || p === "node_modules") || !ADDON_EXTENSIONS.has(ext)) {
+      errors.push(`${where}/${rel}: not a file an add-on may bring (.ts, .js, .mjs, .json or .md, three folders deep at most)`);
+      continue;
+    }
+    const buf = readFileSync(full);
+    if (buf.length > ADDON_LIMITS.maxFileBytes) errors.push(`${where}/${rel}: larger than ${ADDON_LIMITS.maxFileBytes / 1024} KB`);
+    total += buf.length;
+    if ([".ts", ".js", ".mjs"].includes(ext)) {
+      for (const spec of badImports(rel, buf.toString("utf8"))) errors.push(`${where}/${rel}: imports ${spec} (an add-on has only zod, what Node.js brings and its own files)`);
+    }
+    files.push({ path: rel, sha256: createHash("sha256").update(buf).digest("hex"), size: buf.length });
+  }
+  if (files.length > ADDON_LIMITS.maxFiles) errors.push(`${where}: more than ${ADDON_LIMITS.maxFiles} files`);
+  if (total > ADDON_LIMITS.maxTotalBytes) errors.push(`${where}: larger than ${ADDON_LIMITS.maxTotalBytes / 1024} KB in all`);
+  if (!files.some((f) => f.path === "index.ts" || f.path === "index.js")) errors.push(`${where}: no index.ts nor index.js`);
+  files.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+  addons.push({
+    name: folder,
+    title: String(manifest.title ?? folder),
+    description: String(manifest.description ?? "").trim(),
+    version: String(manifest.version ?? ""),
+    author: String(manifest.author ?? ""),
+    license: String(manifest.license ?? ""),
+    tools,
+    files,
+  });
+}
+
 if (errors.length) {
   console.error("build-index: validation failed:");
   for (const e of errors) console.error("  - " + e);
@@ -259,6 +381,6 @@ if (errors.length) {
 
 skills.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
-const index = { schema: 1, generatedAt: new Date().toISOString(), skills, presets };
+const index = { schema: 1, generatedAt: new Date().toISOString(), skills, presets, addons };
 writeFileSync(OUT, JSON.stringify(index, null, 2) + "\n");
-console.log(`build-index: wrote ${relative(ROOT, OUT)} with ${skills.length} skills and ${presets.length} presets`);
+console.log(`build-index: wrote ${relative(ROOT, OUT)} with ${skills.length} skills, ${presets.length} presets and ${addons.length} add-ons`);

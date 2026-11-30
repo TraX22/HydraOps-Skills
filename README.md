@@ -75,6 +75,23 @@ types the key in the connection's card and HydraOps keeps it in its encrypted ke
 `README.md` next to it explains the choices. See
 [the HydraOps manual](https://github.com/TraX22/HydraOps/blob/main/docs/en/09-tools.md#connections-ready-made-mcp-servers).
 
+## Add-ons
+
+The catalog carries **add-ons** too: tools written in code that HydraOps loads.
+
+| Add-on | What it adds | Tools |
+|---|---|---|
+| [current-time](addons/current-time/) | The current date and time, in the computer's timezone or one you name | `current_time` |
+
+An add-on is **code that runs on the user's computer**. `addons/<name>/addon.json` says what
+it is and what each of its tools does (`neutral`, `read`, `acts`, `both` or `approve`), and
+`index.ts` exports the tools. HydraOps shows the user all of it before installing, installs
+it switched off, and holds the code to the file: a tool that `addon.json` does not name is
+not loaded, and an update that brings a new tool, or one that does something else, switches
+the add-on off until the user switches it on again. The code may import `zod`, what Node.js
+brings and its own files, nothing else. See
+[the HydraOps manual](https://github.com/TraX22/HydraOps/blob/main/docs/en/08-addons.md).
+
 ## Format
 
 Each skill is a folder following the open [Agent Skills](https://agentskills.io) format:
@@ -139,8 +156,12 @@ Contributions are welcome through pull requests.
 - A connection preset is a folder in `presets/` with `preset.json` and `README.md` only.
   Pin the server's version, classify **every** tool the server publishes, and say in the
   README why a tool got its class.
-- Run `node scripts/build-index.mjs` to regenerate `index.json`; it fails if a skill or
-  a preset breaks the rules above.
+- An add-on is a folder in `addons/` with `addon.json`, `index.ts` (or `index.js`) and a
+  `README.md`. Declare **every** tool it exports with the class that says what it does, import
+  nothing but `zod` and Node.js, keep it small enough to read in one sitting, and raise
+  `version` with every change.
+- Run `node scripts/build-index.mjs` to regenerate `index.json`; it fails if a skill, a
+  preset or an add-on breaks the rules above.
 
 Every pull request is reviewed before merge.
 
