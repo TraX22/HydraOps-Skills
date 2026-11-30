@@ -161,7 +161,8 @@ Contributions are welcome through pull requests.
   nothing but `zod` and Node.js, keep it small enough to read in one sitting, and raise
   `version` with every change.
 - Run `node scripts/build-index.mjs` to regenerate `index.json`; it fails if a skill, a
-  preset or an add-on breaks the rules above.
+  preset or an add-on breaks the rules above. Every pull request runs it with `--check`,
+  which also fails when `index.json` is not the one the files produce.
 
 Every pull request is reviewed before merge.
 

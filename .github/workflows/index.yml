@@ -1,0 +1,24 @@
+name: Catalog index
+
+# Every skill, preset and add-on is validated, and index.json must be the one their files
+# produce: HydraOps checks each download against the sha256 the index gives.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Validate the catalog and check index.json
+        run: node scripts/build-index.mjs --check

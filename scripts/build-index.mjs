@@ -381,6 +381,35 @@ if (errors.length) {
 
 skills.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
+// --check: writes nothing. Fails when the index.json in the repository is not the one these
+// files produce (the time it was generated aside), so a change cannot be merged with a stale
+// index: HydraOps checks every download against it.
+if (process.argv.includes("--check")) {
+  let current;
+  try {
+    current = JSON.parse(readFileSync(OUT, "utf8"));
+  } catch {
+    console.error("build-index: index.json is missing or not JSON. Run: node scripts/build-index.mjs");
+    process.exit(1);
+  }
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const stale = [];
+  for (const [key, list] of Object.entries({ skills, presets, addons })) {
+    const have = new Map((Array.isArray(current[key]) ? current[key] : []).map((e) => [e?.name, e]));
+    for (const e of list) if (!same(have.get(e.name), e)) stale.push(`${key}: ${e.name} ${have.has(e.name) ? "differs from its files" : "is not in the index"}`);
+    for (const name of have.keys()) if (!list.some((e) => e.name === name)) stale.push(`${key}: ${name} is in the index and not in the repository`);
+  }
+  if (current.schema !== 1) stale.push("schema is not 1");
+  if (stale.length) {
+    console.error("build-index: index.json is out of date:");
+    for (const s of stale) console.error("  - " + s);
+    console.error("Run: node scripts/build-index.mjs, and commit index.json");
+    process.exit(1);
+  }
+  console.log(`build-index: index.json is up to date (${skills.length} skills, ${presets.length} presets, ${addons.length} add-ons)`);
+  process.exit(0);
+}
+
 const index = { schema: 1, generatedAt: new Date().toISOString(), skills, presets, addons };
 writeFileSync(OUT, JSON.stringify(index, null, 2) + "\n");
 console.log(`build-index: wrote ${relative(ROOT, OUT)} with ${skills.length} skills, ${presets.length} presets and ${addons.length} add-ons`);
