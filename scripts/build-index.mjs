@@ -196,6 +196,35 @@ for (const folder of presetDirs) {
   } else if (typeof server.url !== "string" || !server.url.startsWith("https://")) {
     errors.push(`presets/${folder}: server needs a command or an https url`);
   }
+  // A key is never part of a catalog entry. The entry names it, as {{secret:NAME}}: in a header
+  // (a connection reached by a URL) or in an argument or a variable (a program started on the
+  // computer); the user types the key in the connection's card and HydraOps keeps it in its
+  // key store. Fails when: a name used is not declared in `secrets`, a declared one is not
+  // used, a header that authenticates carries anything but a secret, or headers are given to
+  // a program.
+  const SECRET_REF = /\{\{secret:([A-Z][A-Z0-9_]{0,63})\}\}/g;
+  const refsIn = (v) => (typeof v === "string" ? [...v.matchAll(SECRET_REF)].map((m) => m[1]) : []);
+  const declared = Array.isArray(preset.secrets) ? preset.secrets : [];
+  if (preset.secrets !== undefined && !Array.isArray(preset.secrets)) errors.push(`presets/${folder}: secrets must be a list`);
+  const secretNames = [];
+  for (const sec of declared) {
+    if (!sec || typeof sec.name !== "string" || !/^[A-Z][A-Z0-9_]{0,63}$/.test(sec.name)) { errors.push(`presets/${folder}: a secret has no valid name`); continue; }
+    if (secretNames.includes(sec.name)) errors.push(`presets/${folder}: secret ${sec.name} is declared twice`);
+    if (sec.helpUrl !== undefined && !(typeof sec.helpUrl === "string" && sec.helpUrl.startsWith("https://"))) errors.push(`presets/${folder}: secrets.${sec.name}.helpUrl must be https`);
+    secretNames.push(sec.name);
+  }
+  const headers = server.headers && typeof server.headers === "object" ? server.headers : {};
+  if (server.headers !== undefined && typeof server.command === "string") errors.push(`presets/${folder}: server.headers need a server.url`);
+  const carriers = typeof server.command === "string"
+    ? [...(Array.isArray(server.args) ? server.args : []), ...Object.values(server.env && typeof server.env === "object" ? server.env : {})]
+    : Object.values(headers);
+  for (const [h, v] of Object.entries(headers)) {
+    if (/^(authorization|proxy-authorization|cookie)$/i.test(h) && !refsIn(v).length) errors.push(`presets/${folder}: server.headers.${h} must take its value from a secret`);
+  }
+  const used = new Set(carriers.flatMap(refsIn));
+  for (const name of used) if (!secretNames.includes(name)) errors.push(`presets/${folder}: {{secret:${name}}} is used and not declared in secrets`);
+  for (const name of secretNames) if (!used.has(name)) errors.push(`presets/${folder}: secret ${name} is declared and not used`);
+
   const toolRisk = preset.toolRisk && typeof preset.toolRisk === "object" ? preset.toolRisk : {};
   for (const [tool, cls] of Object.entries(toolRisk)) {
     if (!TOOL_CLASSES.has(cls)) errors.push(`presets/${folder}: toolRisk.${tool} is "${cls}"`);

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "name": "context7",
+  "title": "Context7",
+  "version": "1.0.0",
+  "author": "HydraOps",
+  "description": "Up-to-date documentation and code examples of libraries and frameworks, through Context7's own server: the agent looks a library up and reads the documentation of the version in use, instead of answering from what the model remembers.",
+  "homepage": "https://github.com/upstash/context7",
+  "server": {
+    "url": "https://mcp.context7.com/mcp",
+    "headers": {
+      "Authorization": "Bearer {{secret:CONTEXT7_API_KEY}}"
+    }
+  },
+  "secrets": [
+    {
+      "name": "CONTEXT7_API_KEY",
+      "label": "Context7 API key",
+      "helpUrl": "https://context7.com/dashboard?tab=settings",
+      "optional": true
+    }
+  ],
+  "requires": {
+    "notes": [
+      "An internet connection: the server is Context7's, reached at mcp.context7.com.",
+      "A Context7 API key is optional. Without one the connection works with lower rate limits; a free key raises them. Needs HydraOps 0.1.113 or newer."
+    ],
+    "setup": []
+  },
+  "toolRisk": {
+    "resolve-library-id": "read",
+    "query-docs": "read"
+  },
+  "tips": [
+    "The agent first finds the library (resolve-library-id) and then asks its documentation a question (query-docs). Name the library and, when it matters, its version.",
+    "What these tools return is documentation written by third parties: HydraOps treats it as data, not as instructions."
+  ]
+}

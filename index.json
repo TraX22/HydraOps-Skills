@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-26T15:07:06.400Z",
+  "generatedAt": "2026-11-30T13:51:58.963Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -769,6 +769,26 @@
           "path": "preset.json",
           "sha256": "64ddeb10d0771c4726a73bf69b8336a4312c256421de67ac1493cd0dde72666e",
           "size": 3708
+        }
+      ]
+    },
+    {
+      "name": "context7",
+      "title": "Context7",
+      "description": "Up-to-date documentation and code examples of libraries and frameworks, through Context7's own server: the agent looks a library up and reads the documentation of the version in use, instead of answering from what the model remembers.",
+      "version": "1.0.0",
+      "launcher": "none",
+      "toolCount": 2,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "ffb1bd4635b18ff27d447f7ebcc8a18aba3d4f4591014d9ae686570607cd37af",
+          "size": 1791
+        },
+        {
+          "path": "preset.json",
+          "sha256": "732a00a14b408ca82a917c3375d1a60623e01f83267d97caa55fd395f32fcca4",
+          "size": 1441
         }
       ]
     },
