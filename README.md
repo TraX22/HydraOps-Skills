@@ -89,7 +89,8 @@ it is and what each of its tools does (`neutral`, `read`, `acts`, `both` or `app
 it switched off, and holds the code to the file: a tool that `addon.json` does not name is
 not loaded, and an update that brings a new tool, or one that does something else, switches
 the add-on off until the user switches it on again. The code may import `zod`, what Node.js
-brings and its own files, nothing else. See
+brings and its own files, nothing else. It must be TypeScript that only needs its types removed (no
+`enum`, no constructor that declares fields): the installed app runs it as plain Node. See
 [the HydraOps manual](https://github.com/TraX22/HydraOps/blob/main/docs/en/08-addons.md).
 
 ## Format

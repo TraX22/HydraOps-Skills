@@ -286,6 +286,20 @@ function withoutComments(src) {
   return out;
 }
 
+/**
+ * TypeScript that has to be rewritten to run: an enum, a constructor that declares fields.
+ * The installed app runs an add-on by taking its types out and nothing else, so code like
+ * this loads in an installation from source and fails there. (`declare enum` is only a type.)
+ */
+function unportableTypeScript(text) {
+  const found = [];
+  const src = withoutComments(text);
+  const enums = /(?:^|[\n;{}])[ \t]*(?:export[ \t]+)?(?:const[ \t]+)?enum[ \t]+([A-Za-z_$][\w$]*)/g;
+  for (let m = enums.exec(src); m; m = enums.exec(src)) found.push(`enum ${m[1]}`);
+  if (/\bconstructor\s*\(\s*(?:public|private|protected|readonly)\s+[A-Za-z_$]/.test(src)) found.push("a constructor that declares fields");
+  return found;
+}
+
 /** The imports an add-on cannot have: a package other than zod, or a path outside its folder. */
 function badImports(rel, text) {
   const bad = [];
@@ -354,6 +368,7 @@ for (const folder of addonDirs) {
     total += buf.length;
     if ([".ts", ".js", ".mjs"].includes(ext)) {
       for (const spec of badImports(rel, buf.toString("utf8"))) errors.push(`${where}/${rel}: imports ${spec} (an add-on has only zod, what Node.js brings and its own files)`);
+      if (ext === ".ts") for (const what of unportableTypeScript(buf.toString("utf8"))) errors.push(`${where}/${rel}: ${what} (TypeScript that must be rewritten to run does not load in the installed app: use a const object or a union, and declare fields in the class)`);
     }
     files.push({ path: rel, sha256: createHash("sha256").update(buf).digest("hex"), size: buf.length });
   }
