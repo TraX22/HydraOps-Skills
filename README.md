@@ -90,7 +90,19 @@ it switched off, and holds the code to the file: a tool that `addon.json` does n
 not loaded, and an update that brings a new tool, or one that does something else, switches
 the add-on off until the user switches it on again. The code may import `zod`, what Node.js
 brings and its own files, nothing else. It must be TypeScript that only needs its types removed (no
-`enum`, no constructor that declares fields): the installed app runs it as plain Node. See
+`enum`, no constructor that declares fields): the installed app runs it as plain Node.
+
+An add-on can bring more than its own tools, and can be only that, with no code:
+
+- **Services its code calls with a key** (`services`): the address and the headers that carry
+  the key, named as `{{secret:NAME}}`. The user types the key on the add-on's card and
+  HydraOps puts it in the request; the code never holds it.
+- **A connection** (`connection`): an MCP server, written and checked as a preset is.
+- **Skills** (`skills`): folders under `skills/` in the add-on, each with its `SKILL.md`. A
+  skill here cannot have the name of a skill of this catalog.
+
+HydraOps puts the connection and the skills where connections and skills always are, marked
+with the add-on, and they are switched, updated and removed with it. See
 [the HydraOps manual](https://github.com/TraX22/HydraOps/blob/main/docs/en/08-addons.md).
 
 ## Format
@@ -157,10 +169,12 @@ Contributions are welcome through pull requests.
 - A connection preset is a folder in `presets/` with `preset.json` and `README.md` only.
   Pin the server's version, classify **every** tool the server publishes, and say in the
   README why a tool got its class.
-- An add-on is a folder in `addons/` with `addon.json`, `index.ts` (or `index.js`) and a
-  `README.md`. Declare **every** tool it exports with the class that says what it does, import
-  nothing but `zod` and Node.js, keep it small enough to read in one sitting, and raise
-  `version` with every change.
+- An add-on is a folder in `addons/` with `addon.json` and a `README.md`, plus `index.ts` (or
+  `index.js`) when it brings tools of its own. Declare **every** tool it exports with the class
+  that says what it does, import nothing but `zod` and Node.js, keep it small enough to read
+  in one sitting, and raise `version` with every change. A connection it brings follows the
+  rules of a preset (version pinned, every tool classified); a key is always named, never
+  written.
 - Run `node scripts/build-index.mjs` to regenerate `index.json`; it fails if a skill, a
   preset or an add-on breaks the rules above. Every pull request runs it with `--check`,
   which also fails when `index.json` is not the one the files produce.

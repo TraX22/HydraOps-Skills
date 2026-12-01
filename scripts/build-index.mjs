@@ -165,6 +165,59 @@ for (const folder of topDirs) {
 // server is not started with uvx / npx / docker / unity (or is not an https url); an argument is
 // not a plain string; a toolRisk value is not neutral | read | acts | both | approve; or the
 // folder holds anything other than preset.json and README.md.
+/**
+ * The rules of a connection (an MCP server entry), for a preset and for the connection an
+ * add-on brings: how it is started or where it is, the keys it names, what its tools do.
+ * `where` is what the errors are reported under; `c` holds `server`, `secrets` and `toolRisk`.
+ */
+function checkConnection(where, c) {
+  const server = c.server ?? {};
+  let launcher = "none";
+  if (typeof server.command === "string") {
+    launcher = server.command;
+    if (!PRESET_LAUNCHERS.has(server.command)) errors.push(`${where}: launcher "${server.command}" is not allowed`);
+    if (!Array.isArray(server.args) || !server.args.length || !server.args.every((a) => typeof a === "string")) {
+      errors.push(`${where}: server.args must be a list of strings`);
+    }
+  } else if (typeof server.url !== "string" || !server.url.startsWith("https://")) {
+    errors.push(`${where}: server needs a command or an https url`);
+  }
+  // A key is never part of a catalog entry. The entry names it, as {{secret:NAME}}: in a header
+  // (a connection reached by a URL) or in an argument or a variable (a program started on the
+  // computer); the user types the key in the connection's card and HydraOps keeps it in its
+  // key store. Fails when: a name used is not declared in `secrets`, a declared one is not
+  // used, a header that authenticates carries anything but a secret, or headers are given to
+  // a program.
+  const SECRET_REF = /\{\{secret:([A-Z][A-Z0-9_]{0,63})\}\}/g;
+  const refsIn = (v) => (typeof v === "string" ? [...v.matchAll(SECRET_REF)].map((m) => m[1]) : []);
+  const declared = Array.isArray(c.secrets) ? c.secrets : [];
+  if (c.secrets !== undefined && !Array.isArray(c.secrets)) errors.push(`${where}: secrets must be a list`);
+  const secretNames = [];
+  for (const sec of declared) {
+    if (!sec || typeof sec.name !== "string" || !/^[A-Z][A-Z0-9_]{0,63}$/.test(sec.name)) { errors.push(`${where}: a secret has no valid name`); continue; }
+    if (secretNames.includes(sec.name)) errors.push(`${where}: secret ${sec.name} is declared twice`);
+    if (sec.helpUrl !== undefined && !(typeof sec.helpUrl === "string" && sec.helpUrl.startsWith("https://"))) errors.push(`${where}: secrets.${sec.name}.helpUrl must be https`);
+    secretNames.push(sec.name);
+  }
+  const headers = server.headers && typeof server.headers === "object" ? server.headers : {};
+  if (server.headers !== undefined && typeof server.command === "string") errors.push(`${where}: server.headers need a server.url`);
+  const carriers = typeof server.command === "string"
+    ? [...(Array.isArray(server.args) ? server.args : []), ...Object.values(server.env && typeof server.env === "object" ? server.env : {})]
+    : Object.values(headers);
+  for (const [h, v] of Object.entries(headers)) {
+    if (/^(authorization|proxy-authorization|cookie)$/i.test(h) && !refsIn(v).length) errors.push(`${where}: server.headers.${h} must take its value from a secret`);
+  }
+  const used = new Set(carriers.flatMap(refsIn));
+  for (const name of used) if (!secretNames.includes(name)) errors.push(`${where}: {{secret:${name}}} is used and not declared in secrets`);
+  for (const name of secretNames) if (!used.has(name)) errors.push(`${where}: secret ${name} is declared and not used`);
+
+  const toolRisk = c.toolRisk && typeof c.toolRisk === "object" ? c.toolRisk : {};
+  for (const [tool, cls] of Object.entries(toolRisk)) {
+    if (!TOOL_CLASSES.has(cls)) errors.push(`${where}: toolRisk.${tool} is "${cls}"`);
+  }
+  return { launcher, toolRisk };
+}
+
 const presets = [];
 let presetDirs = [];
 try {
@@ -186,50 +239,7 @@ for (const folder of presetDirs) {
   for (const key of ["title", "description", "version"]) {
     if (typeof preset[key] !== "string" || !preset[key].trim()) errors.push(`presets/${folder}: ${key} is missing`);
   }
-  const server = preset.server ?? {};
-  let launcher = "none";
-  if (typeof server.command === "string") {
-    launcher = server.command;
-    if (!PRESET_LAUNCHERS.has(server.command)) errors.push(`presets/${folder}: launcher "${server.command}" is not allowed`);
-    if (!Array.isArray(server.args) || !server.args.length || !server.args.every((a) => typeof a === "string")) {
-      errors.push(`presets/${folder}: server.args must be a list of strings`);
-    }
-  } else if (typeof server.url !== "string" || !server.url.startsWith("https://")) {
-    errors.push(`presets/${folder}: server needs a command or an https url`);
-  }
-  // A key is never part of a catalog entry. The entry names it, as {{secret:NAME}}: in a header
-  // (a connection reached by a URL) or in an argument or a variable (a program started on the
-  // computer); the user types the key in the connection's card and HydraOps keeps it in its
-  // key store. Fails when: a name used is not declared in `secrets`, a declared one is not
-  // used, a header that authenticates carries anything but a secret, or headers are given to
-  // a program.
-  const SECRET_REF = /\{\{secret:([A-Z][A-Z0-9_]{0,63})\}\}/g;
-  const refsIn = (v) => (typeof v === "string" ? [...v.matchAll(SECRET_REF)].map((m) => m[1]) : []);
-  const declared = Array.isArray(preset.secrets) ? preset.secrets : [];
-  if (preset.secrets !== undefined && !Array.isArray(preset.secrets)) errors.push(`presets/${folder}: secrets must be a list`);
-  const secretNames = [];
-  for (const sec of declared) {
-    if (!sec || typeof sec.name !== "string" || !/^[A-Z][A-Z0-9_]{0,63}$/.test(sec.name)) { errors.push(`presets/${folder}: a secret has no valid name`); continue; }
-    if (secretNames.includes(sec.name)) errors.push(`presets/${folder}: secret ${sec.name} is declared twice`);
-    if (sec.helpUrl !== undefined && !(typeof sec.helpUrl === "string" && sec.helpUrl.startsWith("https://"))) errors.push(`presets/${folder}: secrets.${sec.name}.helpUrl must be https`);
-    secretNames.push(sec.name);
-  }
-  const headers = server.headers && typeof server.headers === "object" ? server.headers : {};
-  if (server.headers !== undefined && typeof server.command === "string") errors.push(`presets/${folder}: server.headers need a server.url`);
-  const carriers = typeof server.command === "string"
-    ? [...(Array.isArray(server.args) ? server.args : []), ...Object.values(server.env && typeof server.env === "object" ? server.env : {})]
-    : Object.values(headers);
-  for (const [h, v] of Object.entries(headers)) {
-    if (/^(authorization|proxy-authorization|cookie)$/i.test(h) && !refsIn(v).length) errors.push(`presets/${folder}: server.headers.${h} must take its value from a secret`);
-  }
-  const used = new Set(carriers.flatMap(refsIn));
-  for (const name of used) if (!secretNames.includes(name)) errors.push(`presets/${folder}: {{secret:${name}}} is used and not declared in secrets`);
-  for (const name of secretNames) if (!used.has(name)) errors.push(`presets/${folder}: secret ${name} is declared and not used`);
-
-  const toolRisk = preset.toolRisk && typeof preset.toolRisk === "object" ? preset.toolRisk : {};
-  for (const [tool, cls] of Object.entries(toolRisk)) {
-    if (!TOOL_CLASSES.has(cls)) errors.push(`presets/${folder}: toolRisk.${tool} is "${cls}"`);
-  }
+  const { launcher, toolRisk } = checkConnection(`presets/${folder}`, preset);
   const files = [];
   for (const full of listFiles(dir)) {
     const rel = relative(dir, full).split(sep).join("/");
@@ -253,13 +263,17 @@ for (const folder of presetDirs) {
 }
 
 // ── Add-ons ──
-// An add-on is CODE: a folder in addons/<name>/ with an addon.json (what it is and what each
-// of its tools does) and an index.ts or index.js that exports the tools. HydraOps shows all of
-// it to the user before installing, installs it switched off, and holds the code to the file.
+// An add-on is a folder in addons/<name>/ with an addon.json: what it is and what it brings.
+// That can be tools in its own code (an index.ts or index.js that exports them, each named in
+// the file with what it does), services that code calls with a key, a connection (an MCP
+// server, by the rules of a preset) and skills (folders under skills/, each with a SKILL.md).
+// An add-on can bring only a connection or skills, with no code. HydraOps shows all of it to
+// the user before installing, installs it switched off, and holds the code to the file.
 // Fails when: addon.json is missing, not JSON, or lacks a field; `name` differs from the
-// folder; a tool has no valid name or class; a file is not .ts / .js / .mjs / .json / .md or
-// sits more than three folders deep; the add-on is too large; or its code imports anything
-// other than zod, what Node.js brings, and its own files.
+// folder; it brings nothing; a tool has no valid name or class; it names tools and has no
+// index; a service, the connection or a skill breaks its rules; a file is not .ts / .js /
+// .mjs / .json / .md or sits more than three folders deep; the add-on is too large; or its
+// code imports anything other than zod, what Node.js brings, and its own files.
 const ADDONS_DIR = join(ROOT, "addons");
 const ADDON_NAME_RE = /^[a-z0-9]+(?:[_-][a-z0-9]+)*$/;
 const ADDON_TOOL_RE = /^[a-z][a-z0-9_]{1,63}$/;
@@ -321,6 +335,79 @@ function badImports(rel, text) {
   return bad;
 }
 
+/** Plain http is only for this computer or the local network: a key does not cross the internet in the clear. */
+function isLocalHost(hostname) {
+  const h = hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  if (h === "localhost" || h.endsWith(".localhost") || h.endsWith(".local") || h.endsWith(".lan") || h.endsWith(".home.arpa") || /^[a-z0-9-]+$/.test(h)) return true;
+  const v4 = /^(\d{1,3})\.(\d{1,3})\.\d{1,3}\.\d{1,3}$/.exec(h);
+  if (!v4) return h === "::1";
+  const [a, b] = [Number(v4[1]), Number(v4[2])];
+  return a === 127 || a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 169 && b === 254);
+}
+
+/**
+ * The services an add-on's code calls with a key (`services`): each one's address and the
+ * headers that carry the key, named as {{secret:NAME}}. Fails when: a name is not valid; the
+ * address is not https (or http to the local network), or has a query, a "#" or a user in it;
+ * a header that authenticates carries anything but a secret; a key is used and not declared,
+ * or declared and not used.
+ */
+function checkServices(where, services) {
+  if (services === undefined) return;
+  if (!services || typeof services !== "object" || Array.isArray(services)) { errors.push(`${where}: services must be a map`); return; }
+  const entries = Object.entries(services);
+  if (entries.length > 6) errors.push(`${where}: more than 6 services`);
+  const refsIn = (v) => (typeof v === "string" ? [...v.matchAll(/\{\{secret:([A-Z][A-Z0-9_]{0,63})\}\}/g)].map((m) => m[1]) : []);
+  for (const [name, svc] of entries) {
+    const at = `${where}: services.${name}`;
+    if (!/^[a-z][a-z0-9_-]{0,31}$/.test(name)) errors.push(`${at}: the name is not valid`);
+    if (!svc || typeof svc !== "object" || Array.isArray(svc)) { errors.push(`${at} must be an object`); continue; }
+    let url = null;
+    try { url = new URL(String(svc.url)); } catch { /* reported below */ }
+    if (!url || (url.protocol !== "https:" && !(url.protocol === "http:" && isLocalHost(url.hostname)))) errors.push(`${at}.url must be https (plain http only for this computer or the local network)`);
+    else if (url.search || url.hash || url.username || url.password) errors.push(`${at}.url must be an address alone: no query, no "#", no user`);
+    const secrets = svc.secrets === undefined ? {} : svc.secrets;
+    if (!secrets || typeof secrets !== "object" || Array.isArray(secrets)) { errors.push(`${at}.secrets must be a map`); continue; }
+    for (const [sec, info] of Object.entries(secrets)) {
+      if (!/^[A-Z][A-Z0-9_]{0,63}$/.test(sec)) errors.push(`${at}.secrets: "${sec}" is not a valid name`);
+      if (info && info.helpUrl !== undefined && !(typeof info.helpUrl === "string" && info.helpUrl.startsWith("https://"))) errors.push(`${at}.secrets.${sec}.helpUrl must be https`);
+    }
+    const headers = svc.headers === undefined ? {} : svc.headers;
+    if (!headers || typeof headers !== "object" || Array.isArray(headers)) { errors.push(`${at}.headers must be a map`); continue; }
+    for (const [h, v] of Object.entries(headers)) {
+      if (typeof v !== "string" || !v) errors.push(`${at}.headers.${h} must be text`);
+      if (/^(authorization|proxy-authorization|cookie)$/i.test(h) && !refsIn(v).length) errors.push(`${at}.headers.${h} must take its value from a secret`);
+    }
+    const used = new Set(Object.values(headers).flatMap(refsIn));
+    for (const sec of used) if (!(sec in secrets)) errors.push(`${at}: {{secret:${sec}}} is used and not declared in secrets`);
+    for (const sec of Object.keys(secrets)) if (!used.has(sec)) errors.push(`${at}: secret ${sec} is declared and no header uses it`);
+  }
+}
+
+/**
+ * The skills an add-on brings (`skills`): names of folders under skills/ in the add-on, each
+ * with a SKILL.md whose frontmatter has that name and a description. Fails also when a name
+ * is one a skill of this catalog has: whoever has that skill would not get the add-on's.
+ */
+function checkAddonSkills(where, dir, list) {
+  if (list === undefined) return [];
+  if (!Array.isArray(list)) { errors.push(`${where}: skills must be a list of names`); return []; }
+  if (list.length > 10) errors.push(`${where}: more than 10 skills`);
+  const names = [];
+  for (const name of list) {
+    if (typeof name !== "string" || !NAME_RE.test(name) || name.length > 64) { errors.push(`${where}: the skill name "${name}" is not valid`); continue; }
+    if (names.includes(name)) { errors.push(`${where}: the skill "${name}" is named twice`); continue; }
+    names.push(name);
+    if (skills.some((s) => s.name === name)) errors.push(`${where}: the skill "${name}" has the name of a skill of this catalog`);
+    let fm = null;
+    try { fm = parseFrontmatter(readFileSync(join(dir, "skills", name, "SKILL.md"), "utf8")); } catch { errors.push(`${where}: skills/${name}/SKILL.md is missing`); continue; }
+    if (!fm || fm.__error) { errors.push(`${where}: skills/${name}/SKILL.md has no valid frontmatter`); continue; }
+    if (fm.name !== name) errors.push(`${where}: skills/${name}/SKILL.md says its name is "${fm.name}"`);
+    if (typeof fm.description !== "string" || !fm.description.trim()) errors.push(`${where}: skills/${name}/SKILL.md has no description`);
+  }
+  return names;
+}
+
 const addons = [];
 let addonDirs = [];
 try {
@@ -347,7 +434,21 @@ for (const folder of addonDirs) {
   if (typeof manifest.version !== "string" || !/^\d+\.\d+\.\d+$/.test(manifest.version)) errors.push(`${where}: version must look like 1.0.0`);
   if (manifest.homepage !== undefined && !(typeof manifest.homepage === "string" && manifest.homepage.startsWith("https://"))) errors.push(`${where}: homepage must be https`);
   const tools = manifest.tools && typeof manifest.tools === "object" && !Array.isArray(manifest.tools) ? manifest.tools : {};
-  if (!Object.keys(tools).length) errors.push(`${where}: tools names no tool`);
+  checkServices(where, manifest.services);
+  // The connection it brings: a preset's rules, under a name of its own (the add-on's title when it gives none).
+  let hasConnection = false;
+  if (manifest.connection !== undefined) {
+    const c = manifest.connection;
+    if (!c || typeof c !== "object" || Array.isArray(c)) errors.push(`${where}: connection must be an object`);
+    else {
+      hasConnection = true;
+      const title = c.title ?? manifest.title;
+      if (typeof title !== "string" || !/^[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}$/.test(title)) errors.push(`${where}: connection.title is not valid (letters, digits, spaces, ".", "_" and "-", 40 at most)`);
+      checkConnection(`${where}: connection`, c);
+    }
+  }
+  const addonSkills = checkAddonSkills(where, dir, manifest.skills);
+  if (!Object.keys(tools).length && !hasConnection && !addonSkills.length) errors.push(`${where}: it brings nothing (no tools, no connection, no skills)`);
   if (Object.keys(tools).length > 40) errors.push(`${where}: more than 40 tools`);
   for (const [tool, cls] of Object.entries(tools)) {
     if (!ADDON_TOOL_RE.test(tool)) errors.push(`${where}: the tool name "${tool}" is not valid`);
@@ -374,7 +475,7 @@ for (const folder of addonDirs) {
   }
   if (files.length > ADDON_LIMITS.maxFiles) errors.push(`${where}: more than ${ADDON_LIMITS.maxFiles} files`);
   if (total > ADDON_LIMITS.maxTotalBytes) errors.push(`${where}: larger than ${ADDON_LIMITS.maxTotalBytes / 1024} KB in all`);
-  if (!files.some((f) => f.path === "index.ts" || f.path === "index.js")) errors.push(`${where}: no index.ts nor index.js`);
+  if (Object.keys(tools).length && !files.some((f) => f.path === "index.ts" || f.path === "index.js")) errors.push(`${where}: it names tools and has no index.ts nor index.js`);
   files.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
   addons.push({
     name: folder,
