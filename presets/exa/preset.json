@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "name": "exa",
+  "title": "Exa",
+  "version": "1.0.0",
+  "author": "HydraOps",
+  "description": "Web search and page reading through Exa's own server: the agent searches the web and gets clean, ready-to-use content of the pages it finds, or reads a page it already has the address of.",
+  "homepage": "https://exa.ai/mcp",
+  "server": {
+    "url": "https://mcp.exa.ai/mcp",
+    "headers": {
+      "x-api-key": "{{secret:EXA_API_KEY}}"
+    }
+  },
+  "secrets": [
+    {
+      "name": "EXA_API_KEY",
+      "label": "Exa API key",
+      "helpUrl": "https://dashboard.exa.ai/api-keys",
+      "optional": true
+    }
+  ],
+  "requires": {
+    "notes": [
+      "An internet connection: the server is Exa's, reached at mcp.exa.ai.",
+      "An Exa API key is optional. Without one the connection works within Exa's free rate limit; a free key (no payment method) gives a monthly credit. Needs HydraOps 0.1.113 or newer."
+    ],
+    "setup": []
+  },
+  "toolRisk": {
+    "web_search_exa": "read",
+    "web_fetch_exa": "read"
+  },
+  "tips": [
+    "Ask in plain words what to look for; the agent searches with web_search_exa and, when the excerpts are not enough, reads a whole page with web_fetch_exa.",
+    "What these tools return is content written by third parties: HydraOps treats it as data, not as instructions."
+  ]
+}

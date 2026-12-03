@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-30T16:05:43.648Z",
+  "generatedAt": "2026-12-03T16:57:22.363Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -809,6 +809,26 @@
           "path": "preset.json",
           "sha256": "ad8998e8e640acae7302baa55467e857d67f880f487c876483822389b3d6b934",
           "size": 606
+        }
+      ]
+    },
+    {
+      "name": "exa",
+      "title": "Exa",
+      "description": "Web search and page reading through Exa's own server: the agent searches the web and gets clean, ready-to-use content of the pages it finds, or reads a page it already has the address of.",
+      "version": "1.0.0",
+      "launcher": "none",
+      "toolCount": 2,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "e91af4c9dc0dcc6b768668e91abedd2f635d791c7cf01e310962cae1ecc2b928",
+          "size": 2098
+        },
+        {
+          "path": "preset.json",
+          "sha256": "51a04e8f3ac9435fca50369b3e51548ee99ed2b88fb411b8e7a08c3cc8287f5e",
+          "size": 1330
         }
       ]
     },
