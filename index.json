@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T17:46:47.543Z",
+  "generatedAt": "2026-12-03T17:46:54.316Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -367,8 +367,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "9ff8c3a038414bab85e1946f88958a289e42d273cdf3e97d5642ddec063449c8",
-          "size": 4703
+          "sha256": "c60bdb82317a6f4ee7c8847886b097ab685cfaf1a7bab70d42b867149f62b4e3",
+          "size": 4610
         }
       ]
     },
