@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T17:43:46.603Z",
+  "generatedAt": "2026-12-03T17:46:47.543Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -353,12 +353,11 @@
     },
     {
       "name": "exa-search",
-      "description": "Searching the web and reading pages with the Exa connection - when to search before answering, how to write a query that describes the page wanted, how many results to ask for, when a passage is enough and when to read the page, reading several pages in one call, citing the pages used and saying when nothing was found. Use when a request needs current facts, outside sources, a page the user gave, or information about people, companies, news or publications, and the agent has web_search_exa and web_fetch_exa. Needs the Exa connection.",
+      "description": "Read before any web search or page read with the Exa tools - the query, how much to read, the sources. Covers when to search before answering, writing a query that describes the page wanted, how many results to ask for, when a passage is enough and when to read the page, reading several pages in one call, citing the pages used and saying when nothing was found. Use when a request needs current facts, outside sources, a page the user gave, or information about people, companies, news or publications. Needs the Exa connection.",
       "author": "Exa Labs, adapted for HydraOps",
       "version": "1.0.0",
       "tools": [
-        "web_search_exa",
-        "web_fetch_exa"
+        "exa"
       ],
       "files": [
         {
@@ -368,8 +367,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "f5eb043c6ac973a90ce8ad3eb1457dae78cd2cd912be9cd7b5426fd6e06009d3",
-          "size": 4459
+          "sha256": "9ff8c3a038414bab85e1946f88958a289e42d273cdf3e97d5642ddec063449c8",
+          "size": 4703
         }
       ]
     },

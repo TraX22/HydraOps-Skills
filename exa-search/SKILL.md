@@ -1,18 +1,20 @@
 ---
 name: exa-search
-description: Searching the web and reading pages with the Exa connection - when to search before answering, how to write a query that describes the page wanted, how many results to ask for, when a passage is enough and when to read the page, reading several pages in one call, citing the pages used and saying when nothing was found. Use when a request needs current facts, outside sources, a page the user gave, or information about people, companies, news or publications, and the agent has web_search_exa and web_fetch_exa. Needs the Exa connection.
+description: Read before any web search or page read with the Exa tools - the query, how much to read, the sources. Covers when to search before answering, writing a query that describes the page wanted, how many results to ask for, when a passage is enough and when to read the page, reading several pages in one call, citing the pages used and saying when nothing was found. Use when a request needs current facts, outside sources, a page the user gave, or information about people, companies, news or publications. Needs the Exa connection.
 license: MIT
 metadata:
   author: Exa Labs, adapted for HydraOps
   version: 1.0.0
   upstream: exa-mcp-server@54b04a6 (skills/search)
-  tools: [web_search_exa, web_fetch_exa]
+  tools: [exa]
 ---
 
 # Searching the web with Exa
 
 Exa is a search engine with rich data on people, companies, news and publications. The
-Exa connection gives you two tools that only read:
+Exa connection gives you two tools that only read. Their names start with the connection's
+name, so with the connection called Exa you see them as `exa_web_search_exa` and
+`exa_web_fetch_exa`; this skill calls them by their short names:
 
 - `web_search_exa` searches and returns, for each page found, its title, address and the
   passages that answer the query.
