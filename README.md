@@ -16,6 +16,7 @@ You can install these skills from inside the app (**Tools → Skills**) or copy 
 | Skill | What it does |
 |---|---|
 | [deep-research](deep-research/) | Multi-step research with verified sources and confidence levels |
+| [exa-search](exa-search/) | Searching the web and reading pages with Exa: queries that describe the page, passages or the whole page, sources cited (needs the Exa connection) |
 | [seo](seo/) | On-page SEO audit with a prioritized fix list |
 | [github](github/) | Reading repos, triaging issues, reviewing PRs and writing on GitHub |
 | [human-writing](human-writing/) | Natural, human-sounding prose in any language |
@@ -41,6 +42,9 @@ You can install these skills from inside the app (**Tools → Skills**) or copy 
 | [public-relations](public-relations/) | Earned media: story angles, finding and pitching journalists, newsjacking, press page, podcast prep, crisis statements |
 | [emails](emails/) | Email sequences and lifecycle email: welcome, nurture, onboarding, re-engagement, win-back |
 | [marketing-ideas](marketing-ideas/) | 139 marketing ideas for a software product, picked by stage, budget and timeline |
+
+`exa-search` is an adaptation of the `search` skill of
+[exa-mcp-server](https://github.com/exa-labs/exa-mcp-server) by Exa Labs, under the MIT License; it carries its `LICENSE.md`.
 
 The nine marketing skills (from `product-marketing` to `marketing-ideas`) are adaptations of skills from
 [marketingskills](https://github.com/coreyhaines31/marketingskills) by Corey Haines, under the MIT License; each carries its
