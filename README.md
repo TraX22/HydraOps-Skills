@@ -109,6 +109,20 @@ HydraOps puts the connection and the skills where connections and skills always 
 with the add-on, and they are switched, updated and removed with it. See
 [the HydraOps manual](https://github.com/TraX22/HydraOps/blob/main/docs/en/08-addons.md).
 
+## Services
+
+The catalog can carry **services** too: programs HydraOps installs and runs in Docker for the
+agents, such as a search engine of your own. There are none yet.
+
+A service is **a recipe, not code of ours**. `services/<id>/service.json` names the image,
+pinned by its digest, and how to run it: its port, its volumes, the files HydraOps writes in
+them (each one a file of the folder), whether it goes out to the web, its limits. HydraOps runs
+every service on a network of its own that reaches neither the user's computer nor the local
+network, as a user other than root, with every capability dropped and a read-only system. A
+recipe has no field to ask for more, and the index refuses one that tries. The user installs a
+service from **Tools → Docker**, or approves one an agent proposes. See
+[the HydraOps manual](https://github.com/TraX22/HydraOps/blob/main/docs/en/09-tools.md).
+
 ## Format
 
 Each skill is a folder following the open [Agent Skills](https://agentskills.io) format:
@@ -179,8 +193,12 @@ Contributions are welcome through pull requests.
   in one sitting, and raise `version` with every change. A connection it brings follows the
   rules of a preset (version pinned, every tool classified); a key is always named, never
   written.
+- A service is a folder in `services/` with `service.json`, a `README.md` and the files the
+  recipe writes, with no subfolders. Pin the image by its digest, run it as a user other than
+  root, add back only the capabilities it cannot start without, and say in the README where
+  the image comes from and why it needs the web, when it does.
 - Run `node scripts/build-index.mjs` to regenerate `index.json`; it fails if a skill, a
-  preset or an add-on breaks the rules above. Every pull request runs it with `--check`,
+  preset, an add-on or a service breaks the rules above. Every pull request runs it with `--check`,
   which also fails when `index.json` is not the one the files produce.
 
 Every pull request is reviewed before merge.

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Builds index.json for the catalog: the skills (every top-level folder with a SKILL.md)
-// and the connection presets (presets/<name>/preset.json). Parses, validates, hashes
+// Builds index.json for the catalog: the skills (every top-level folder with a SKILL.md),
+// the connection presets (presets/<name>/preset.json), the add-ons (addons/<name>/) and the
+// services (services/<id>/service.json). Parses, validates, hashes
 // every file and writes a sorted index. No dependencies.
 //
 // Fails (exit 1) when:
@@ -18,7 +19,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "index.json");
 // Top-level folders that are not skills.
-const IGNORED_DIRS = new Set(["scripts", "img", "node_modules", "presets", "addons"]);
+const IGNORED_DIRS = new Set(["scripts", "img", "node_modules", "presets", "addons", "services"]);
 // Connection presets live in presets/<name>/ (preset.json + README.md).
 const PRESETS_DIR = join(ROOT, "presets");
 const PRESET_FILES = new Set(["preset.json", "README.md"]);
@@ -489,6 +490,121 @@ for (const folder of addonDirs) {
   });
 }
 
+// ── Services ──
+// A service is a folder in services/<id>/: a service.json (the recipe HydraOps installs in
+// Docker), the files it writes into the service's volumes, and a README.md. HydraOps runs it
+// on a network of its own with no privileges, and refuses any recipe that asks for more; these
+// are the same rules, checked here so a recipe that HydraOps would refuse cannot be merged.
+// Fails when: service.json is missing, not JSON, or has a field HydraOps does not know; `id`
+// differs from the folder; a field is missing or out of range; the image is not pinned by its
+// digest; the user is root; a capability is not one a service may ask back; a volume or tmpfs
+// path is not absolute; `files` names a file the folder does not have or a volume it does not
+// declare; the folder holds a file that is not service.json, README.md or named in `files`, or
+// a subfolder; or `provides` names a setting HydraOps does not take from a service.
+const SERVICES_DIR = join(ROOT, "services");
+const SERVICE_ID_RE = /^[a-z0-9][a-z0-9-]{1,39}$/;
+const SERVICE_FIELDS = new Set(["id", "name", "description", "version", "license", "source", "image", "sizeMB", "port", "health", "internet", "user", "args", "env", "volumes", "tmpfs", "writableRoot", "capAdd", "files", "secrets", "limits", "provides"]);
+const SERVICE_IMAGE_RE = /^[a-z0-9][a-z0-9._\/-]{0,200}(:[\w.-]{1,128})?@sha256:[0-9a-f]{64}$/;
+const SERVICE_ENV_RE = /^[A-Z_][A-Z0-9_]{0,63}$/;
+const SERVICE_CAPS = new Set(["CHOWN", "SETUID", "SETGID", "DAC_OVERRIDE", "FOWNER", "NET_BIND_SERVICE", "KILL"]);
+/** The settings HydraOps takes from an installed service (`provides`). None yet. */
+const SERVICE_PROVIDES = new Set();
+const SERVICE_LIMITS = { maxFiles: 20, maxFileBytes: 256 * 1024 };
+const isServicePath = (p) => typeof p === "string" && p.length <= 200 && p.startsWith("/") && p !== "/"
+  && p.slice(1).replace(/\/$/, "").split("/").every((x) => /^[\w.-]+$/.test(x) && x !== "." && x !== "..");
+
+function checkServiceRecipe(where, folder, m, present) {
+  if (!m || typeof m !== "object" || Array.isArray(m)) { errors.push(`${where}: service.json is not an object`); return; }
+  const extra = Object.keys(m).filter((k) => !SERVICE_FIELDS.has(k));
+  if (extra.length) errors.push(`${where}: unknown field(s): ${extra.join(", ")}`);
+  if (m.id !== folder) errors.push(`${where}: id "${m.id}" does not match the folder`);
+  if (!SERVICE_ID_RE.test(folder)) errors.push(`${where}: the folder name is not a valid id (lower case letters, digits and -)`);
+  for (const [k, max] of [["name", 60], ["description", 400], ["version", 30], ["license", 60], ["source", 300], ["image", 300]]) {
+    if (typeof m[k] !== "string" || !m[k].trim() || m[k].length > max) errors.push(`${where}: ${k} is missing or longer than ${max}`);
+  }
+  if (typeof m.version === "string" && !/^\d+\.\d+\.\d+$/.test(m.version)) errors.push(`${where}: version must look like 1.0.0`);
+  if (typeof m.source === "string" && !/^https:\/\/\S+$/.test(m.source)) errors.push(`${where}: source must be an https address`);
+  if (typeof m.image === "string" && !SERVICE_IMAGE_RE.test(m.image)) errors.push(`${where}: image must be pinned by its digest (name@sha256:<64 hex>)`);
+  if (!Number.isInteger(m.sizeMB) || m.sizeMB < 1 || m.sizeMB > 50000) errors.push(`${where}: sizeMB must be the image's size in MB`);
+  if (m.port !== undefined && (!Number.isInteger(m.port) || m.port < 1 || m.port > 65535)) errors.push(`${where}: port must be a port number`);
+  if (m.health !== undefined && (typeof m.health !== "string" || !/^\/[\w\/.?=&-]{0,200}$/.test(m.health) || m.port === undefined)) errors.push(`${where}: health must be a path like /healthz, on a service with a port`);
+  if (m.internet !== "web" && m.internet !== "none") errors.push(`${where}: internet must be "web" or "none"`);
+  if (m.user !== undefined && (typeof m.user !== "string" || !/^[1-9]\d{0,9}(:\d{1,10})?$/.test(m.user))) errors.push(`${where}: user must be a numeric uid (not 0), optionally :gid`);
+  const args = m.args ?? [];
+  if (!Array.isArray(args) || args.length > 40 || args.some((a) => typeof a !== "string" || a.length > 500)) errors.push(`${where}: args must be a list of strings`);
+  const env = m.env ?? {};
+  if (!env || typeof env !== "object" || Array.isArray(env) || Object.keys(env).length > 60 || Object.entries(env).some(([k, v]) => !SERVICE_ENV_RE.test(k) || typeof v !== "string" || v.length > 2000)) errors.push(`${where}: env must map NAMES to strings`);
+  else if (Object.keys(env).some((k) => /^(HTTPS?_PROXY|NO_PROXY)$/i.test(k))) errors.push(`${where}: env cannot set the proxy (HydraOps sets it)`);
+  const volumes = m.volumes ?? {};
+  if (!volumes || typeof volumes !== "object" || Array.isArray(volumes) || Object.keys(volumes).length > 8) errors.push(`${where}: volumes must map names to paths`);
+  else for (const [k, v] of Object.entries(volumes)) if (!/^[a-z0-9][a-z0-9-]{0,30}$/.test(k) || !isServicePath(v)) errors.push(`${where}: volume ${k} needs a name and an absolute path inside the container`);
+  const tmpfs = m.tmpfs ?? [];
+  if (!Array.isArray(tmpfs) || tmpfs.length > 8 || tmpfs.some((p) => !isServicePath(p))) errors.push(`${where}: tmpfs must be absolute paths`);
+  if (m.writableRoot !== undefined && typeof m.writableRoot !== "boolean") errors.push(`${where}: writableRoot must be true or false`);
+  const capAdd = m.capAdd ?? [];
+  if (!Array.isArray(capAdd) || capAdd.some((c) => !SERVICE_CAPS.has(c))) errors.push(`${where}: capAdd may only name ${[...SERVICE_CAPS].join(", ")}`);
+  const files = m.files ?? {};
+  const named = new Set();
+  if (!files || typeof files !== "object" || Array.isArray(files) || Object.keys(files).length > 20) errors.push(`${where}: files must map <volume>/<path> to a file of the folder`);
+  else for (const [dest, src] of Object.entries(files)) {
+    const [vol, ...rest] = dest.split("/");
+    if (!volumes || !(vol in volumes) || !rest.length || rest.some((p) => !p || p === "." || p === "..") || !/^[\w.\/-]{1,200}$/.test(dest)) errors.push(`${where}: files: "${dest}" must be <volume>/<path> of a declared volume`);
+    if (typeof src !== "string" || !/^[\w.-]{1,100}$/.test(src) || src === "service.json" || src === "README.md") errors.push(`${where}: files: "${dest}" must name a file of the folder`);
+    else if (!present.has(src)) errors.push(`${where}: files: "${dest}" names ${src}, which the folder does not have`);
+    else named.add(src);
+  }
+  for (const p of present) if (p !== "service.json" && p !== "README.md" && !named.has(p)) errors.push(`${where}/${p}: not service.json, README.md or a file the recipe writes`);
+  const secrets = m.secrets ?? [];
+  if (!Array.isArray(secrets) || secrets.length > 10 || secrets.some((s) => typeof s !== "string" || !SERVICE_ENV_RE.test(s))) errors.push(`${where}: secrets must be a list of NAMES`);
+  const limits = m.limits ?? {};
+  const memoryMB = limits.memoryMB ?? 512, cpus = limits.cpus ?? 1;
+  if (!Number.isInteger(memoryMB) || memoryMB < 32 || memoryMB > 32768 || typeof cpus !== "number" || cpus <= 0 || cpus > 16) errors.push(`${where}: limits: memoryMB 32 to 32768, cpus up to 16`);
+  const provides = m.provides ?? {};
+  if (!provides || typeof provides !== "object" || Array.isArray(provides)) errors.push(`${where}: provides must map settings to values`);
+  else for (const [k, v] of Object.entries(provides)) if (!SERVICE_PROVIDES.has(k) || typeof v !== "string" || v.length > 300) errors.push(`${where}: provides: ${k} is not a setting HydraOps takes from a service (${[...SERVICE_PROVIDES].join(", ") || "none yet"})`);
+}
+
+const services = [];
+let serviceDirs = [];
+try {
+  serviceDirs = readdirSync(SERVICES_DIR, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+} catch {
+  // no services folder
+}
+for (const folder of serviceDirs) {
+  const dir = join(SERVICES_DIR, folder);
+  const where = `services/${folder}`;
+  const files = [];
+  for (const full of listFiles(dir)) {
+    const rel = relative(dir, full).split(sep).join("/");
+    if (rel.includes("/") || !/^[\w.-]{1,100}$/.test(rel)) { errors.push(`${where}/${rel}: a service's files sit in its folder, with no subfolders`); continue; }
+    const buf = readFileSync(full);
+    if (buf.length > SERVICE_LIMITS.maxFileBytes) errors.push(`${where}/${rel}: larger than ${SERVICE_LIMITS.maxFileBytes / 1024} KB`);
+    files.push({ path: rel, sha256: createHash("sha256").update(buf).digest("hex"), size: buf.length });
+  }
+  if (files.length > SERVICE_LIMITS.maxFiles) errors.push(`${where}: more than ${SERVICE_LIMITS.maxFiles} files`);
+  let m;
+  try {
+    m = JSON.parse(readFileSync(join(dir, "service.json"), "utf8"));
+  } catch {
+    errors.push(`${where}: missing or invalid service.json`);
+    continue;
+  }
+  checkServiceRecipe(where, folder, m, new Set(files.map((f) => f.path)));
+  files.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+  services.push({
+    id: folder,
+    name: String(m.name ?? folder),
+    description: String(m.description ?? "").trim(),
+    version: String(m.version ?? ""),
+    license: String(m.license ?? ""),
+    sizeMB: m.sizeMB,
+    internet: m.internet,
+    ...(Number.isInteger(m.port) ? { port: m.port } : {}),
+    files,
+  });
+}
+
 if (errors.length) {
   console.error("build-index: validation failed:");
   for (const e of errors) console.error("  - " + e);
@@ -510,10 +626,12 @@ if (process.argv.includes("--check")) {
   }
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const stale = [];
-  for (const [key, list] of Object.entries({ skills, presets, addons })) {
-    const have = new Map((Array.isArray(current[key]) ? current[key] : []).map((e) => [e?.name, e]));
-    for (const e of list) if (!same(have.get(e.name), e)) stale.push(`${key}: ${e.name} ${have.has(e.name) ? "differs from its files" : "is not in the index"}`);
-    for (const name of have.keys()) if (!list.some((e) => e.name === name)) stale.push(`${key}: ${name} is in the index and not in the repository`);
+  // Skills, presets and add-ons are named by `name`; services by `id`.
+  for (const [key, list] of Object.entries({ skills, presets, addons, services })) {
+    const keyOf = (e) => (key === "services" ? e?.id : e?.name);
+    const have = new Map((Array.isArray(current[key]) ? current[key] : []).map((e) => [keyOf(e), e]));
+    for (const e of list) if (!same(have.get(keyOf(e)), e)) stale.push(`${key}: ${keyOf(e)} ${have.has(keyOf(e)) ? "differs from its files" : "is not in the index"}`);
+    for (const name of have.keys()) if (!list.some((e) => keyOf(e) === name)) stale.push(`${key}: ${name} is in the index and not in the repository`);
   }
   if (current.schema !== 1) stale.push("schema is not 1");
   if (stale.length) {
@@ -522,10 +640,10 @@ if (process.argv.includes("--check")) {
     console.error("Run: node scripts/build-index.mjs, and commit index.json");
     process.exit(1);
   }
-  console.log(`build-index: index.json is up to date (${skills.length} skills, ${presets.length} presets, ${addons.length} add-ons)`);
+  console.log(`build-index: index.json is up to date (${skills.length} skills, ${presets.length} presets, ${addons.length} add-ons, ${services.length} services)`);
   process.exit(0);
 }
 
-const index = { schema: 1, generatedAt: new Date().toISOString(), skills, presets, addons };
+const index = { schema: 1, generatedAt: new Date().toISOString(), skills, presets, addons, services };
 writeFileSync(OUT, JSON.stringify(index, null, 2) + "\n");
-console.log(`build-index: wrote ${relative(ROOT, OUT)} with ${skills.length} skills, ${presets.length} presets and ${addons.length} add-ons`);
+console.log(`build-index: wrote ${relative(ROOT, OUT)} with ${skills.length} skills, ${presets.length} presets, ${addons.length} add-ons and ${services.length} services`);
