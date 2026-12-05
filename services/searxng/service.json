@@ -1,0 +1,21 @@
+{
+  "id": "searxng",
+  "name": "SearXNG",
+  "description": "A search engine of your own for the agents: it asks several search engines at once and has no limit on how many searches. Once installed, web_search looks here.",
+  "version": "1.0.0",
+  "license": "AGPL-3.0-or-later",
+  "source": "https://github.com/searxng/searxng",
+  "image": "searxng/searxng@sha256:a20a461d9fc6b6ac3715291d8aa2b180ba0ce479a0663cbe068a5ee95e77f7b9",
+  "sizeMB": 100,
+  "port": 8080,
+  "health": "/healthz",
+  "internet": "web",
+  "user": "977:977",
+  "env": { "GRANIAN_HOST": "0.0.0.0", "FORCE_OWNERSHIP": "false" },
+  "volumes": { "config": "/etc/searxng", "cache": "/var/cache/searxng" },
+  "tmpfs": ["/tmp"],
+  "files": { "config/settings.yml": "settings.yml" },
+  "secrets": ["SEARXNG_SECRET"],
+  "limits": { "memoryMB": 512, "cpus": 1 },
+  "provides": { "web_search.searxng_url": "http://127.0.0.1:{{port}}" }
+}

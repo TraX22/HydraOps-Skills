@@ -507,8 +507,11 @@ const SERVICE_FIELDS = new Set(["id", "name", "description", "version", "license
 const SERVICE_IMAGE_RE = /^[a-z0-9][a-z0-9._\/-]{0,200}(:[\w.-]{1,128})?@sha256:[0-9a-f]{64}$/;
 const SERVICE_ENV_RE = /^[A-Z_][A-Z0-9_]{0,63}$/;
 const SERVICE_CAPS = new Set(["CHOWN", "SETUID", "SETGID", "DAC_OVERRIDE", "FOWNER", "NET_BIND_SERVICE", "KILL"]);
-/** The settings HydraOps takes from an installed service (`provides`). None yet. */
-const SERVICE_PROVIDES = new Set();
+/**
+ * The settings HydraOps takes from an installed service (`provides`).
+ *  - web_search.searxng_url: the address of a SearXNG the web_search tool looks in.
+ */
+const SERVICE_PROVIDES = new Set(["web_search.searxng_url"]);
 const SERVICE_LIMITS = { maxFiles: 20, maxFileBytes: 256 * 1024 };
 const isServicePath = (p) => typeof p === "string" && p.length <= 200 && p.startsWith("/") && p !== "/"
   && p.slice(1).replace(/\/$/, "").split("/").every((x) => /^[\w.-]+$/.test(x) && x !== "." && x !== "..");
