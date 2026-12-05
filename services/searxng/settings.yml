@@ -1,0 +1,25 @@
+# SearXNG as HydraOps runs it: for the agents on this computer, not a public instance.
+use_default_settings: true
+
+general:
+  instance_name: "HydraOps search"
+
+search:
+  # web_search reads the JSON format.
+  formats:
+    - html
+    - json
+
+server:
+  secret_key: "{{secret:SEARXNG_SECRET}}"
+  # Only HydraOps reaches it, on 127.0.0.1: no rate limiter, no bot detection.
+  limiter: false
+  public_instance: false
+  image_proxy: false
+
+outgoing:
+  request_timeout: 6.0
+  # The only way out of the service's network is HydraOps' web filter.
+  proxies:
+    all://:
+      - {{proxy}}

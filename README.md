@@ -112,7 +112,11 @@ with the add-on, and they are switched, updated and removed with it. See
 ## Services
 
 The catalog can carry **services** too: programs HydraOps installs and runs in Docker for the
-agents, such as a search engine of your own. There are none yet.
+agents.
+
+| Service | What it is | Goes out to the web |
+|---|---|---|
+| [searxng](services/searxng/) | A search engine of your own: once installed, `web_search` looks here, with no limit on searches in a row | yes, through HydraOps' filter |
 
 A service is **a recipe, not code of ours**. `services/<id>/service.json` names the image,
 pinned by its digest, and how to run it: its port, its volumes, the files HydraOps writes in
