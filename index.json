@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08T16:59:46.235Z",
+  "generatedAt": "2026-12-08T17:18:22.901Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -877,19 +877,19 @@
       "name": "unity",
       "title": "Unity",
       "description": "Unity's own MCP server (the Unity CLI with the Unity Pipeline package) for a Unity 6 editor open on this computer: build scenes, create and place objects, set components and materials, manage packages, capture the Scene and Game views and any editor window, read the console, profile, run tests and builds. The tools that run or write code inside the editor, or start any command, wait for your approval on every call.",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "launcher": "unity",
-      "toolCount": 343,
+      "toolCount": 251,
       "files": [
         {
           "path": "README.md",
-          "sha256": "ef0a32ebfb2a0b7d7aa2e10e7317950707c9fccd3b5767b89179546821b2668e",
-          "size": 7345
+          "sha256": "f3570ea9ebdea1ce1cead54fe8a6146a0394cb882d8f92423f74ef418f1e76c7",
+          "size": 7337
         },
         {
           "path": "preset.json",
-          "sha256": "196db68212d35a62a5c5ab77c509ed6561299599a20aefe332fd2f4567caa697",
-          "size": 15653
+          "sha256": "37ef93082af67287078a12b5e9780b46f74eaec79380133bdc3ea3e62ea8192e",
+          "size": 12792
         }
       ]
     }
