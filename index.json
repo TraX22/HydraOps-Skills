@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08T16:41:00.743Z",
+  "generatedAt": "2026-12-08T16:59:46.235Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -723,15 +723,15 @@
       "name": "unity-prefab-edit",
       "description": "Changes what a prefab is in the user's Unity project through the Unity connection (Unity's own CLI as an MCP server) - a variant of a pack's piece, a different default scale, a collider or another component with its values, another material, a child renamed or turned off - and swaps the copies already placed in a scene for the changed prefab. Use when the user asks to edit, modify, adjust or make a variant of a prefab, to add a collider, component, script values or material to a prefab, to change a prefab's size or pivot, or to replace the instances of a prefab in a scene with a new or changed one. For placing and arranging prefabs in a scene, see unity-scene-assembly.",
       "author": "HydraOps",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "tools": [
         "unity"
       ],
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "5a1691ef9844aa7f4f1bd3e6b72e2fbc6c3f5ad83c1404b86a0a076fafe3b37f",
-          "size": 13304
+          "sha256": "c197e3fc2f6463e6cded703081d9f3475e38f2a9121de81f821ab5c24bc360f1",
+          "size": 14349
         }
       ]
     },
@@ -739,15 +739,15 @@
       "name": "unity-scene-assembly",
       "description": "Builds and arranges scenes in the user's Unity project through the Unity connection (Unity's own CLI as an MCP server) - placing and moving the prefabs and models the project already has (asset packs, the user's own prefabs), grouping them under tidy roots, lighting the result and showing it as a capture in the chat. Use when the user asks to build, lay out, populate, decorate or rearrange a level, a scene, a room, a village, a ruin, a camp or any environment in Unity from assets that are already in the project, or to move, rotate, duplicate, remove or tidy objects in an open scene.",
       "author": "HydraOps",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "tools": [
         "unity"
       ],
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "665e62e509ceeb14dcce0830a9d22c6cf7def331c685c9ec631c95f8d3f50296",
-          "size": 14212
+          "sha256": "45259d39fb903f5bbff46affa72f9e3b6fa7aec2649f66dcac6b8db590494688",
+          "size": 14894
         }
       ]
     }
