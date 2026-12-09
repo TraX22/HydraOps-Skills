@@ -117,13 +117,17 @@ agents.
 | Service | What it is | Goes out to the web |
 |---|---|---|
 | [searxng](services/searxng/) | A search engine of your own: once installed, `web_search` looks here, with no limit on searches in a row | yes, through HydraOps' filter |
+| [crawl4ai](services/crawl4ai/) | A browser of their own for the agents: reads a page and gives back Markdown, a screenshot or a PDF. Installing it adds a connection (HydraOps 0.1.127 or later) | yes, through HydraOps' filter |
 
 A service is **a recipe, not code of ours**. `services/<id>/service.json` names the image,
 pinned by its digest, and how to run it: its port, its volumes, the files HydraOps writes in
 them (each one a file of the folder), whether it goes out to the web, its limits. HydraOps runs
 every service on a network of its own that reaches neither the user's computer nor the local
 network, as a user other than root, with every capability dropped and a read-only system. A
-recipe has no field to ask for more, and the index refuses one that tries. The user installs a
+recipe says so when it asks for less than that (a writable system, a capability back), HydraOps
+shows it before installing, and the index refuses a field it does not know. A recipe can also
+offer its service as a connection (`connection`): HydraOps adds it to the user's connections
+when the service is installed, with the class of each of its tools. The user installs a
 service from **Tools → Docker**, or approves one an agent proposes. See
 [the HydraOps manual](https://github.com/TraX22/HydraOps/blob/main/docs/en/09-tools.md).
 

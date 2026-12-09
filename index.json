@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08T17:18:22.901Z",
+  "generatedAt": "2026-12-09T15:16:02.858Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -925,6 +925,31 @@
     }
   ],
   "services": [
+    {
+      "id": "crawl4ai",
+      "name": "Crawl4AI",
+      "description": "Reads web pages with a real browser and hands them to the agents as clean Markdown, also as a screenshot or a PDF. Once installed, it is added to your connections.",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "sizeMB": 2300,
+      "internet": "web",
+      "port": 11235,
+      "requires": [
+        "connection"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "061fc942fff22a47cab92d3e74dd4e00b2cde33399e7e2e3824e1534115d1eee",
+          "size": 3113
+        },
+        {
+          "path": "service.json",
+          "sha256": "b748e6837c5d58e0a230d3e1361ff3172a622b4ccbccbf28066cfd6bcf685751",
+          "size": 1055
+        }
+      ]
+    },
     {
       "id": "searxng",
       "name": "SearXNG",

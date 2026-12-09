@@ -500,10 +500,12 @@ for (const folder of addonDirs) {
 // digest; the user is root; a capability is not one a service may ask back; a volume or tmpfs
 // path is not absolute; `files` names a file the folder does not have or a volume it does not
 // declare; the folder holds a file that is not service.json, README.md or named in `files`, or
-// a subfolder; or `provides` names a setting HydraOps does not take from a service.
+// a subfolder; `provides` names a setting HydraOps does not take from a service; `requires`
+// names a feature that is not one, or does not match what the recipe uses; or `connection`
+// breaks the rules of a connection (a path, headers that name declared secrets, a class per tool).
 const SERVICES_DIR = join(ROOT, "services");
 const SERVICE_ID_RE = /^[a-z0-9][a-z0-9-]{1,39}$/;
-const SERVICE_FIELDS = new Set(["id", "name", "description", "version", "license", "source", "image", "sizeMB", "port", "health", "internet", "user", "args", "env", "volumes", "tmpfs", "writableRoot", "capAdd", "files", "secrets", "limits", "provides"]);
+const SERVICE_FIELDS = new Set(["id", "name", "description", "version", "license", "source", "image", "sizeMB", "port", "health", "internet", "user", "args", "env", "volumes", "tmpfs", "writableRoot", "capAdd", "files", "secrets", "limits", "provides", "requires", "gpu", "connection"]);
 const SERVICE_IMAGE_RE = /^[a-z0-9][a-z0-9._\/-]{0,200}(:[\w.-]{1,128})?@sha256:[0-9a-f]{64}$/;
 const SERVICE_ENV_RE = /^[A-Z_][A-Z0-9_]{0,63}$/;
 const SERVICE_CAPS = new Set(["CHOWN", "SETUID", "SETGID", "DAC_OVERRIDE", "FOWNER", "NET_BIND_SERVICE", "KILL"]);
@@ -512,6 +514,17 @@ const SERVICE_CAPS = new Set(["CHOWN", "SETUID", "SETGID", "DAC_OVERRIDE", "FOWN
  *  - web_search.searxng_url: the address of a SearXNG the web_search tool looks in.
  */
 const SERVICE_PROVIDES = new Set(["web_search.searxng_url"]);
+/**
+ * What a recipe may ask for beyond the base format (`requires`). A HydraOps that does not know
+ * a name refuses the recipe and tells the user to update, so a feature is safe to use here as
+ * soon as a published version has it.
+ *  - gpu: the container is given the graphics cards (`"gpu": true`).
+ *  - connection: the service is added to the user's connections when it is installed.
+ */
+const SERVICE_FEATURES = new Set(["gpu", "connection"]);
+const SERVICE_TOOL_CLASSES = new Set(["neutral", "read", "acts", "both", "approve"]);
+// Headers a connection may not set: they belong to the transport or to the browser's session.
+const SERVICE_FORBIDDEN_HEADERS = new Set(["host", "content-length", "transfer-encoding", "connection", "cookie", "set-cookie", "upgrade", "te", "trailer", "keep-alive", "proxy-authorization"]);
 const SERVICE_LIMITS = { maxFiles: 20, maxFileBytes: 256 * 1024 };
 const isServicePath = (p) => typeof p === "string" && p.length <= 200 && p.startsWith("/") && p !== "/"
   && p.slice(1).replace(/\/$/, "").split("/").every((x) => /^[\w.-]+$/.test(x) && x !== "." && x !== "..");
@@ -562,6 +575,32 @@ function checkServiceRecipe(where, folder, m, present) {
   const limits = m.limits ?? {};
   const memoryMB = limits.memoryMB ?? 512, cpus = limits.cpus ?? 1;
   if (!Number.isInteger(memoryMB) || memoryMB < 32 || memoryMB > 32768 || typeof cpus !== "number" || cpus <= 0 || cpus > 16) errors.push(`${where}: limits: memoryMB 32 to 32768, cpus up to 16`);
+  const requires = m.requires ?? [];
+  if (!Array.isArray(requires) || requires.some((r) => !SERVICE_FEATURES.has(r))) errors.push(`${where}: requires may only name ${[...SERVICE_FEATURES].join(", ")}`);
+  const asks = (f) => Array.isArray(requires) && requires.includes(f);
+  if (m.gpu !== undefined && typeof m.gpu !== "boolean") errors.push(`${where}: gpu must be true or false`);
+  if ((m.gpu === true) !== asks("gpu")) errors.push(`${where}: "gpu": true and "gpu" in requires go together`);
+  if ((m.connection !== undefined) !== asks("connection")) errors.push(`${where}: connection and "connection" in requires go together`);
+  if (m.connection !== undefined) {
+    const c = m.connection;
+    if (!c || typeof c !== "object" || Array.isArray(c) || Object.keys(c).some((k) => !["path", "headers", "toolRisk", "transport"].includes(k))) errors.push(`${where}: connection takes path, headers, toolRisk and transport`);
+    else {
+      if (m.port === undefined) errors.push(`${where}: connection: the service needs a port`);
+      if (c.transport !== undefined && c.transport !== "sse" && c.transport !== "http") errors.push(`${where}: connection.transport is "http" (the default) or "sse"`);
+      if (typeof c.path !== "string" || c.path.length > 200 || !/^\/[A-Za-z0-9._~\/-]*$/.test(c.path) || c.path.includes("..") || c.path.includes("//")) errors.push(`${where}: connection.path must be a path on the service's port, like /mcp`);
+      const headers = c.headers ?? {};
+      if (typeof headers !== "object" || Array.isArray(headers) || Object.keys(headers).length > 5
+        || Object.entries(headers).some(([k, v]) => !/^[A-Za-z0-9-]{1,64}$/.test(k) || SERVICE_FORBIDDEN_HEADERS.has(k.toLowerCase()) || typeof v !== "string" || !v || v.length > 500 || /[\u0000-\u001f\u007f]/.test(v))) errors.push(`${where}: connection.headers must map header names to one-line values`);
+      else {
+        const named = Object.values(headers).flatMap((v) => [...v.matchAll(/\{\{secret:([A-Z_][A-Z0-9_]{0,63})\}\}/g)].map((x) => x[1]));
+        if (named.some((n) => !Array.isArray(secrets) || !secrets.includes(n))) errors.push(`${where}: connection.headers names a secret the recipe does not list in secrets`);
+      }
+      // Every tool is classified here: a tool with no class is treated as the worst case by the app.
+      const toolRisk = c.toolRisk;
+      if (!toolRisk || typeof toolRisk !== "object" || Array.isArray(toolRisk) || !Object.keys(toolRisk).length || Object.keys(toolRisk).length > 300
+        || Object.entries(toolRisk).some(([k, v]) => !/^[A-Za-z0-9_.-]{1,80}$/.test(k) || !SERVICE_TOOL_CLASSES.has(v))) errors.push(`${where}: connection.toolRisk must give each tool one of: ${[...SERVICE_TOOL_CLASSES].join(", ")} (1 to 300 tools)`);
+    }
+  }
   const provides = m.provides ?? {};
   if (!provides || typeof provides !== "object" || Array.isArray(provides)) errors.push(`${where}: provides must map settings to values`);
   else for (const [k, v] of Object.entries(provides)) if (!SERVICE_PROVIDES.has(k) || typeof v !== "string" || v.length > 300) errors.push(`${where}: provides: ${k} is not a setting HydraOps takes from a service (${[...SERVICE_PROVIDES].join(", ") || "none yet"})`);
@@ -604,6 +643,7 @@ for (const folder of serviceDirs) {
     sizeMB: m.sizeMB,
     internet: m.internet,
     ...(Number.isInteger(m.port) ? { port: m.port } : {}),
+    ...(Array.isArray(m.requires) && m.requires.length ? { requires: [...m.requires] } : {}),
     files,
   });
 }

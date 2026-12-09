@@ -1,0 +1,33 @@
+{
+  "id": "crawl4ai",
+  "name": "Crawl4AI",
+  "description": "Reads web pages with a real browser and hands them to the agents as clean Markdown, also as a screenshot or a PDF. Once installed, it is added to your connections.",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "source": "https://github.com/unclecode/crawl4ai",
+  "image": "unclecode/crawl4ai:0.9.6@sha256:4603d7c4d69769673dfa1214fa9abbcac2a874d4d9af07d784782af528b65c68",
+  "sizeMB": 2300,
+  "port": 11235,
+  "health": "/health",
+  "internet": "web",
+  "user": "999:999",
+  "writableRoot": true,
+  "secrets": ["API_TOKEN"],
+  "env": { "CRAWL4AI_API_TOKEN": "{{secret:API_TOKEN}}" },
+  "limits": { "memoryMB": 4096, "cpus": 2 },
+  "requires": ["connection"],
+  "connection": {
+    "path": "/mcp/sse",
+    "transport": "sse",
+    "headers": { "Authorization": "Bearer {{secret:API_TOKEN}}" },
+    "toolRisk": {
+      "md": "read",
+      "html": "read",
+      "screenshot": "read",
+      "pdf": "read",
+      "crawl": "read",
+      "ask": "neutral",
+      "execute_js": "both"
+    }
+  }
+}
