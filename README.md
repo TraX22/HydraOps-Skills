@@ -71,7 +71,8 @@ A preset is **configuration, not code**. `presets/<name>/preset.json` says how t
 is started (only through `uvx`, `npx`, `docker` or `unity`, or an `https` URL), with the program's
 version pinned, what it needs on the computer, and what each of its tools does
 (`toolRisk`: `neutral`, `read`, `acts`, `both`, or `approve` for a tool whose every call
-waits for the user, such as code run inside the application). That classification is what lets
+waits for the user, such as code run inside the application; at most 300 tools, the most
+that every version of HydraOps accepts). That classification is what lets
 HydraOps run read-only tools freely and hold the ones that act for approval only when
 they should be. A preset never carries a key: it names the ones the connection takes
 (`secrets`, each used as `{{secret:NAME}}` in a header, an argument or a variable), the user

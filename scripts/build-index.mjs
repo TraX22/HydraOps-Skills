@@ -164,13 +164,19 @@ for (const folder of topDirs) {
 // ── Connection presets ──
 // Fails when: preset.json is missing or not JSON; `name` differs from the folder; the
 // server is not started with uvx / npx / docker / unity (or is not an https url); an argument is
-// not a plain string; a toolRisk value is not neutral | read | acts | both | approve; or the
+// not a plain string; a toolRisk value is not neutral | read | acts | both | approve; toolRisk
+// classifies more tools than every HydraOps that reads this catalog accepts; or the
 // folder holds anything other than preset.json and README.md.
 /**
  * The rules of a connection (an MCP server entry), for a preset and for the connection an
  * add-on brings: how it is started or where it is, the keys it names, what its tools do.
  * `where` is what the errors are reported under; `c` holds `server`, `secrets` and `toolRisk`.
  */
+// HydraOps up to 0.1.125 refuses a connection that classifies more than 300 tools (later
+// versions take 1000), and installs nothing. Raising this leaves those versions without the
+// connection: do it on purpose, and say so in the connection's README.
+const MAX_TOOL_RISK = 300;
+
 function checkConnection(where, c) {
   const server = c.server ?? {};
   let launcher = "none";
@@ -216,6 +222,8 @@ function checkConnection(where, c) {
   for (const [tool, cls] of Object.entries(toolRisk)) {
     if (!TOOL_CLASSES.has(cls)) errors.push(`${where}: toolRisk.${tool} is "${cls}"`);
   }
+  const classified = Object.keys(toolRisk).length;
+  if (classified > MAX_TOOL_RISK) errors.push(`${where}: toolRisk classifies ${classified} tools, ${classified - MAX_TOOL_RISK} more than the ${MAX_TOOL_RISK} that HydraOps up to 0.1.125 accepts; those versions would refuse the whole connection (drop names the server no longer offers)`);
   return { launcher, toolRisk };
 }
 
