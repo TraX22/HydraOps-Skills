@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-10T16:38:53.382Z",
+  "generatedAt": "2026-12-10T17:28:30.952Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -817,18 +817,18 @@
       "name": "documents",
       "title": "Documents",
       "description": "Turn web pages, PDFs and Office files into clean Markdown an agent can read, through Microsoft's markitdown server.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "launcher": "uvx",
       "toolCount": 1,
       "files": [
         {
           "path": "README.md",
-          "sha256": "143160a2641b95dfb80862ad5c00f9c1477116fe9296cb76643afb508d3eb047",
-          "size": 675
+          "sha256": "35b20c70204a3d3d5ff71647f5e876cfb2d4473d3e953dc3d5a9594920765984",
+          "size": 822
         },
         {
           "path": "preset.json",
-          "sha256": "1fd7e4a0f2c856723fc16997865db463b85af1aa2ba5932efa66f3ab5e752fe8",
+          "sha256": "a425870feae48f204aad9197fd402b55417add4e74385904c38c8807f97fd6f0",
           "size": 606
         }
       ]
