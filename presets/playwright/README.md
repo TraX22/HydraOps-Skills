@@ -2,7 +2,7 @@
 
 A real (headless) browser the agent drives: open a page, read what is on it, click, type, fill in forms, take screenshots.
 
-- Server: [@playwright/mcp](https://github.com/microsoft/playwright-mcp) `0.0.83`, started with `npx` (needs Node.js). It downloads a browser the first time.
+- Server: [@playwright/mcp](https://github.com/microsoft/playwright-mcp) `0.0.86`, started with `npx` (needs Node.js). It downloads a browser the first time.
 - Runs headless with an in-memory profile (`--isolated`): no cookies or logins of yours, and nothing is kept between sessions.
 - HydraOps's own local services (its API, the key proxy, a local model server) are blocked with `--blocked-origins`.
 

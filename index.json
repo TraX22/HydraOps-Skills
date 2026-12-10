@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-09T15:16:02.858Z",
+  "generatedAt": "2026-12-10T16:14:29.759Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -817,18 +817,18 @@
       "name": "documents",
       "title": "Documents",
       "description": "Turn web pages, PDFs and Office files into clean Markdown an agent can read, through Microsoft's markitdown server.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "launcher": "uvx",
       "toolCount": 1,
       "files": [
         {
           "path": "README.md",
-          "sha256": "e943199a373ec128ae3b4414214892c5bc68caeebe8801f3d4a99c1cce0facb3",
+          "sha256": "143160a2641b95dfb80862ad5c00f9c1477116fe9296cb76643afb508d3eb047",
           "size": 675
         },
         {
           "path": "preset.json",
-          "sha256": "ad8998e8e640acae7302baa55467e857d67f880f487c876483822389b3d6b934",
+          "sha256": "1fd7e4a0f2c856723fc16997865db463b85af1aa2ba5932efa66f3ab5e752fe8",
           "size": 606
         }
       ]
@@ -857,18 +857,18 @@
       "name": "playwright",
       "title": "Playwright",
       "description": "A real browser for the agent: open pages that need JavaScript, click, fill in forms and take screenshots, through Microsoft's Playwright server.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "launcher": "npx",
       "toolCount": 25,
       "files": [
         {
           "path": "README.md",
-          "sha256": "3da24bcc7507107412e647d901d1b36213a754ff8f782103ba1569861cf39170",
+          "sha256": "b0781cb09d0fd3bf529485f9107ab5cd2c93206e8e8711f770ff1e296521fda4",
           "size": 966
         },
         {
           "path": "preset.json",
-          "sha256": "0bf73442fed706d83638f0b6b1017d64a7702d22eb26680f65f84b37f2da0f4c",
+          "sha256": "404969c7de9d53126bca768778600359f9bee78f0ff713f71e9b4737b8e3640c",
           "size": 1784
         }
       ]
