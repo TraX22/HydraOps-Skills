@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "playwright",
   "title": "Playwright",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "author": "HydraOps",
   "description": "A real browser for the agent: open pages that need JavaScript, click, fill in forms and take screenshots, through Microsoft's Playwright server.",
   "homepage": "https://github.com/microsoft/playwright-mcp",
@@ -13,6 +13,8 @@
       "@playwright/mcp@0.0.86",
       "--headless",
       "--isolated",
+      "--browser",
+      "chromium",
       "--blocked-origins",
       "http://localhost:3000;http://127.0.0.1:3000;http://localhost:9099;http://127.0.0.1:9099;http://localhost:8080;http://127.0.0.1:8080"
     ]
@@ -20,9 +22,14 @@
   "requires": {
     "notes": [
       "Node.js (for npx).",
-      "Google Chrome installed on this computer: the server drives it and does not download a browser of its own."
+      "Playwright's own browser, downloaded once with the command below (about 700 MB on disk). It does not use or touch the browser you have installed."
     ],
-    "setup": []
+    "setup": [
+      {
+        "run": "npx -y @playwright/mcp@0.0.86 install-browser chrome-for-testing",
+        "then": "Downloads the browser this connection drives; it takes a couple of minutes. Run it once, and again after an update of this connection that changes the server's version. Until it is run, opening a page fails and the error names this command."
+      }
+    ]
   },
   "toolRisk": {
     "browser_close": "neutral",
