@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-10T16:19:32.834Z",
+  "generatedAt": "2026-12-10T16:38:53.382Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -857,19 +857,19 @@
       "name": "playwright",
       "title": "Playwright",
       "description": "A real browser for the agent: open pages that need JavaScript, click, fill in forms and take screenshots, through Microsoft's Playwright server.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "launcher": "npx",
       "toolCount": 25,
       "files": [
         {
           "path": "README.md",
-          "sha256": "b15e25b7f5650721a7f563d4bd2c02530448f93d351d130978f54f7d21ed80aa",
-          "size": 1063
+          "sha256": "b7edd70d5cdaff24399989d8608aca16ce3ba1ed7d63e86cc0184767629af6c6",
+          "size": 1219
         },
         {
           "path": "preset.json",
-          "sha256": "5c1cb9ab1e4a2d11ba19b747eab9b38e2149da1c32df9d5e59067a9ed4e28937",
-          "size": 1829
+          "sha256": "647f5bed8ee52417f0cd2e442694e4a5babd84ea78f133acd2c93f544cc182b0",
+          "size": 2268
         }
       ]
     },
