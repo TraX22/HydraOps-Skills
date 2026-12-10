@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "playwright",
   "title": "Playwright",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "HydraOps",
   "description": "A real browser for the agent: open pages that need JavaScript, click, fill in forms and take screenshots, through Microsoft's Playwright server.",
   "homepage": "https://github.com/microsoft/playwright-mcp",
@@ -10,7 +10,7 @@
     "command": "npx",
     "args": [
       "-y",
-      "@playwright/mcp@0.0.83",
+      "@playwright/mcp@0.0.86",
       "--headless",
       "--isolated",
       "--blocked-origins",
@@ -20,7 +20,7 @@
   "requires": {
     "notes": [
       "Node.js (for npx).",
-      "Downloads a browser (about 150 MB) the first time it is used."
+      "Google Chrome installed on this computer: the server drives it and does not download a browser of its own."
     ],
     "setup": []
   },

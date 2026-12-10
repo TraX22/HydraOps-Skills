@@ -2,14 +2,14 @@
   "schema": 1,
   "name": "documents",
   "title": "Documents",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "HydraOps",
   "description": "Turn web pages, PDFs and Office files into clean Markdown an agent can read, through Microsoft's markitdown server.",
   "homepage": "https://github.com/microsoft/markitdown",
   "server": {
     "command": "uvx",
     "args": [
-      "markitdown-mcp==0.0.1a7"
+      "markitdown-mcp==0.0.1a9"
     ]
   },
   "requires": {
