@@ -20,7 +20,7 @@
   "requires": {
     "notes": [
       "Node.js (for npx).",
-      "Downloads a browser (about 150 MB) the first time it is used."
+      "Google Chrome installed on this computer: the server drives it and does not download a browser of its own."
     ],
     "setup": []
   },

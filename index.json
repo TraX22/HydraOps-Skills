@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-10T16:14:29.759Z",
+  "generatedAt": "2026-12-10T16:19:32.834Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -863,13 +863,13 @@
       "files": [
         {
           "path": "README.md",
-          "sha256": "b0781cb09d0fd3bf529485f9107ab5cd2c93206e8e8711f770ff1e296521fda4",
-          "size": 966
+          "sha256": "b15e25b7f5650721a7f563d4bd2c02530448f93d351d130978f54f7d21ed80aa",
+          "size": 1063
         },
         {
           "path": "preset.json",
-          "sha256": "404969c7de9d53126bca768778600359f9bee78f0ff713f71e9b4737b8e3640c",
-          "size": 1784
+          "sha256": "5c1cb9ab1e4a2d11ba19b747eab9b38e2149da1c32df9d5e59067a9ed4e28937",
+          "size": 1829
         }
       ]
     },
