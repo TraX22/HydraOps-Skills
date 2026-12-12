@@ -3,7 +3,7 @@ name: social-x
 description: Write and publish posts, threads and replies for X (formerly Twitter) - hooks, thread structure, reply strategy, link placement, hashtags, cadence, repurposing - and work the user's connected accounts with the x_* tools - read mentions, timelines and metrics, search, reply, like, repost, follow, lists, direct messages, Spaces and trends, every action under the user's approval. Use when the user wants a tweet, an X post or thread, a reply, a launch announcement for X, to adapt other content for X, to publish on X, to see what is being said about them or a topic on X, to answer a mention or a message, or to act on X.
 metadata:
   author: HydraOps
-  version: 1.3.0
+  version: 1.4.0
   tools: [web_search, fetch_url, calendar_add, x_accounts, x_post, x_read, x_search, x_engage, x_users, x_dm, x_lists, x_explore]
 ---
 
@@ -61,6 +61,8 @@ away travel less. Write for someone scrolling fast who will decide in one line.
   an example. Not "Great point!".
 - Reply to replies on your own posts in the first hour; conversation is the signal.
 - A reply reads as part of a thread: no greeting, no restating the question, one point.
+- A reply to someone who did not mention the account is published by the user, not by
+  you (see Publishing, step 3): write it, and hand it over with the post's link.
 
 ### Long post (Premium)
 
@@ -155,6 +157,11 @@ Everything below follows the same three rules:
    or `x_search`), no @handle needed unless you mean to mention them. To quote, `quote`.
    A poll goes on the first part, with no attachments there. `reply_settings` limits who
    may reply when the user wants that.
+   **X takes a reply or a quote through its API only for a post the account wrote or one
+   that mentions the account.** For anyone else's post do not call `x_post`: X refuses it
+   after the user approved the card. Give the user the final text and the post's link
+   (`https://x.com/i/status/<id>`), and say they publish it from X signed in as that
+   account. Inside the account's own threads, and to whoever mentions it, reply as usual.
 4. **Later, not now.** A post for another day or hour is scheduled through the calendar:
    `calendar_add` with kind `action`, the date and time, and the finished post in `call`
    (tool `x_post`, with the same arguments `x_post` takes). The user approves that card

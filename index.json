@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-10T17:28:30.952Z",
+  "generatedAt": "2026-12-12T18:03:55.079Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -668,7 +668,7 @@
       "name": "social-x",
       "description": "Write and publish posts, threads and replies for X (formerly Twitter) - hooks, thread structure, reply strategy, link placement, hashtags, cadence, repurposing - and work the user's connected accounts with the x_* tools - read mentions, timelines and metrics, search, reply, like, repost, follow, lists, direct messages, Spaces and trends, every action under the user's approval. Use when the user wants a tweet, an X post or thread, a reply, a launch announcement for X, to adapt other content for X, to publish on X, to see what is being said about them or a topic on X, to answer a mention or a message, or to act on X.",
       "author": "HydraOps",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "tools": [
         "web_search",
         "fetch_url",
@@ -686,8 +686,8 @@
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "adcf15e9addf22d1ecf22cc7843cd974df6bd2ba4826f27a1619c1011bb1aece",
-          "size": 13180
+          "sha256": "a4b668f37d55fbaf9a998b7de3039c5bd00e069c22af03fbd416890d687adfbc",
+          "size": 13787
         },
         {
           "path": "templates/post-and-thread.md",
