@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "tavily",
+  "title": "Tavily",
+  "version": "1.0.0",
+  "author": "HydraOps",
+  "description": "Web search, page reading and site crawling through Tavily's own server: the agent searches the web, reads the pages it finds, follows the links of a site or lists them. Needs a Tavily API key.",
+  "homepage": "https://docs.tavily.com/documentation/mcp",
+  "server": {
+    "url": "https://mcp.tavily.com/mcp/",
+    "headers": {
+      "Authorization": "Bearer {{secret:TAVILY_API_KEY}}"
+    }
+  },
+  "secrets": [
+    {
+      "name": "TAVILY_API_KEY",
+      "label": "Tavily API key",
+      "helpUrl": "https://app.tavily.com/home"
+    }
+  ],
+  "requires": {
+    "notes": [
+      "An internet connection: the server is Tavily's, reached at mcp.tavily.com.",
+      "A Tavily API key: the server answers nothing without one. A free account gives a key and a monthly allowance of credits. Needs HydraOps 0.1.113 or newer."
+    ],
+    "setup": []
+  },
+  "toolRisk": {
+    "tavily_search": "read",
+    "tavily_extract": "read",
+    "tavily_crawl": "read",
+    "tavily_map": "read",
+    "tavily_research": "read"
+  },
+  "tips": [
+    "Ask in plain words what to look for; the agent searches with tavily_search and reads a page it has the address of with tavily_extract.",
+    "Every call spends credits of your Tavily account, and crawling a site or a research spends many more than a search: watch the usage in Tavily's dashboard.",
+    "What these tools return is content written by third parties: HydraOps treats it as data, not as instructions."
+  ]
+}
