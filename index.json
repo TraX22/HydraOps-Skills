@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-12T18:03:55.079Z",
+  "generatedAt": "2026-12-14T16:37:28.880Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -870,6 +870,26 @@
           "path": "preset.json",
           "sha256": "647f5bed8ee52417f0cd2e442694e4a5babd84ea78f133acd2c93f544cc182b0",
           "size": 2268
+        }
+      ]
+    },
+    {
+      "name": "tavily",
+      "title": "Tavily",
+      "description": "Web search, page reading and site crawling through Tavily's own server: the agent searches the web, reads the pages it finds, follows the links of a site or lists them. Needs a Tavily API key.",
+      "version": "1.0.0",
+      "launcher": "none",
+      "toolCount": 5,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "4366c9d3a8a970cb71cd79c790a4a8e59ca99c82ac1eecaafe91335fabe44265",
+          "size": 2219
+        },
+        {
+          "path": "preset.json",
+          "sha256": "9c5d251c0bb32d5d4854c93fa1954e3d7727dddab412d5e31cb7c184b51d8eca",
+          "size": 1569
         }
       ]
     },
