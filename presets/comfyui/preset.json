@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "comfyui",
   "title": "ComfyUI",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": "HydraOps",
   "description": "The official MCP server from Comfy Org for a ComfyUI running on your own computer: validate a workflow, run it and follow the job, for images, video, audio and 3D models generated locally. Works with HydraOps' comfy_workflows tool, which prepares the workflows you saved and brings back the result.",
   "homepage": "https://docs.comfy.org/agent-tools/local",
@@ -10,7 +10,7 @@
     "command": "uvx",
     "args": [
       "--with",
-      "comfy-cli==1.29.0",
+      "comfy-cli==1.32.0",
       "comfy-mcp==0.11.0"
     ],
     "cwd": "{{COMFYUI_PATH}}",

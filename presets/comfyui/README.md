@@ -2,7 +2,7 @@
 
 The official local MCP server from [Comfy Org](https://docs.comfy.org/agent-tools/local). It drives a ComfyUI that is already running: it validates a workflow, runs it and follows the job, for images, video, audio and 3D models generated on your own computer.
 
-- Server: [`comfy-mcp`](https://github.com/Comfy-Org/comfy-mcp) `0.11.0` from PyPI, started with `uvx` together with `comfy-cli` `1.29.0` (the server is a thin wrapper over it). The first start takes about a minute.
+- Server: [`comfy-mcp`](https://github.com/Comfy-Org/comfy-mcp) `0.11.0` from PyPI, started with `uvx` together with `comfy-cli` `1.32.0` (the server is a thin wrapper over it). The first start takes about a minute.
 - It reaches ComfyUI through its **address** (`COMFYUI_URL`, `http://127.0.0.1:8188` by default), the same one the browser uses. It works with the portable build, the desktop app or a manual install, on this computer or on another one in your network. Running workflows needs only the address; the tools that touch files of the install (fetching a template, downloading a model, listing saved workflows) work on the folder you put in `COMFYUI_PATH` (the one with `main.py` and `models`), and without it on comfy-cli's own default folder, `~/Documents/comfy/ComfyUI`. The folder needs HydraOps 0.1.89 or newer; older versions ignore it.
 - Running your own workflows is free and needs no Comfy account. The tools named `partner_…` use hosted models and spend Comfy credits.
 - Needs **HydraOps 0.1.52 or newer**. A tool call of this connection may take up to 15 minutes (`toolTimeoutSeconds`); older versions cut every call at 30 seconds, which a generation exceeds.
@@ -45,5 +45,6 @@ Submit a long generation with `run_workflow` and `wait` set to `false`, then wai
 
 ## Versions
 
+- **1.2.1** — `comfy-cli` 1.32.0. On Windows, refreshing the template gallery or downloading a model in the background no longer opens console windows ([comfy-cli#1304](https://github.com/Comfy-Org/comfy-cli/issues/1304)). The tools are the same.
 - **1.2.0** — `comfy-mcp` 0.11.0 on `comfy-cli` 1.29.0. A workflow saved from ComfyUI's interface whose node keeps a record in a widget (the crop region of `ImageCropV2`, for one) now runs with the value you set; before, the conversion replaced it with the node's default without a warning, so a template such as `3d_pixal3d_multi_views` cropped the same corner four times. Two new tools: `billing_status` (your Comfy Cloud credits and plan; reads only) and `preview_media` (a PNG preview of a local picture, video or audio file).
 - **1.1.0** — the connection starts inside your ComfyUI install (`COMFYUI_PATH`).
