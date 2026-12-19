@@ -17,6 +17,16 @@ server:
   public_instance: false
   image_proxy: false
 
+# Which engines answer a web search. DuckDuckGo asks every request from here for a CAPTCHA, so
+# it is off; Bing and Yahoo are on next to the engine that is on by default.
+engines:
+  - name: duckduckgo
+    disabled: true
+  - name: bing
+    disabled: false
+  - name: yahoo
+    disabled: false
+
 outgoing:
   request_timeout: 6.0
   # The only way out of the service's network is HydraOps' web filter.
