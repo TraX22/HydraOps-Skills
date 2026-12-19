@@ -3,8 +3,8 @@ name: content-strategy
 description: Plan what content to create - searchable versus shareable pieces, pillars and topic clusters, keyword research by buyer stage, sources of ideas, a scored priority list and a distribution plan. Use for 'content strategy', 'what should I write about', 'blog strategy', 'topic clusters' or 'editorial calendar'.
 license: MIT
 metadata:
-  author: Corey Haines, adapted for HydraOps
-  version: 1.0.0
+  author: Adapted for HydraOps; Corey Haines
+  version: 1.0.1
   upstream: 2.1.5
   tools: [project_read, project_write, recall, web_search, fetch_url, calendar_add]
 ---

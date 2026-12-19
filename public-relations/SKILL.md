@@ -3,8 +3,8 @@ name: public-relations
 description: Earned media for software products (not pull requests) - when PR is worth it, story angles, finding and pitching journalists, newsjacking, press page and media kit, podcast guest prep, statements and crisis communications. Use for 'press', 'press release', 'pitch a journalist', 'get featured' or 'podcast guest'.
 license: MIT
 metadata:
-  author: Corey Haines, adapted for HydraOps
-  version: 1.0.0
+  author: Adapted for HydraOps; Corey Haines
+  version: 1.0.1
   upstream: 1.2.1
   tools: [project_read, project_write, recall, web_search, fetch_url, youtube_transcript, gmail_draft, gmail_send]
 ---

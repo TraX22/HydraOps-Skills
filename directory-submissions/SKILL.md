@@ -3,8 +3,8 @@ name: directory-submissions
 description: Plan and track submissions of a product to startup, SaaS, AI, agent, MCP and review directories for backlinks and discovery - readiness check, tiers, a different description per directory type, a Product Hunt timeline, reviews on G2 and Capterra, and verifying each backlink. Use for 'submit to directories', 'launch directories' or 'get listed'.
 license: MIT
 metadata:
-  author: Corey Haines, adapted for HydraOps
-  version: 1.0.0
+  author: Adapted for HydraOps; Corey Haines
+  version: 1.0.1
   upstream: 2.1.4
   tools: [project_read, project_write, recall, web_search, fetch_url, browser_read, browser_open, browser_act, calendar_add]
 ---

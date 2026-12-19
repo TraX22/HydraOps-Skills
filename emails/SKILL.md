@@ -3,8 +3,8 @@ name: emails
 description: Email sequences and lifecycle email - welcome, lead nurture, onboarding, re-engagement, win-back and campaigns - with timing, subject lines, one job per email and copy rules. Use for 'email sequence', 'drip campaign', 'nurture sequence', 'onboarding emails' or 'what emails should I send'. Not for cold outreach.
 license: MIT
 metadata:
-  author: Corey Haines, adapted for HydraOps
-  version: 1.0.0
+  author: Adapted for HydraOps; Corey Haines
+  version: 1.0.1
   upstream: 2.1.4
   tools: [project_read, project_write, recall, gmail_draft, gmail_send]
 ---

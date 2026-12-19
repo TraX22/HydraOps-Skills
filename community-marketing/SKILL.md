@@ -3,8 +3,8 @@ name: community-marketing
 description: Design, launch and grow a community around a product - shared identity, value for members first, playbooks for starting from zero, growing, ambassadors and community-led support, choosing the platform and health metrics. Use for a Discord, Slack, forum or subreddit strategy.
 license: MIT
 metadata:
-  author: Corey Haines, adapted for HydraOps
-  version: 1.0.0
+  author: Adapted for HydraOps; Corey Haines
+  version: 1.0.1
   upstream: 2.0.2
   tools: [project_read, recall, web_search, fetch_url]
 ---

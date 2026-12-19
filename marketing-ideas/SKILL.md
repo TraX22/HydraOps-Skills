@@ -3,8 +3,8 @@ name: marketing-ideas
 description: A library of 139 marketing ideas for a software product, picked by stage, budget and timeline, with the top ideas for common situations (leads fast, low budget, building authority). Use for 'marketing ideas', 'growth ideas', 'how do I market this' or 'ways to promote'.
 license: MIT
 metadata:
-  author: Corey Haines, adapted for HydraOps
-  version: 1.0.0
+  author: Adapted for HydraOps; Corey Haines
+  version: 1.0.1
   upstream: 2.0.1
   tools: [project_read, recall]
 ---

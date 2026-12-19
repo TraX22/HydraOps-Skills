@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-15T12:27:00.508Z",
+  "generatedAt": "2026-12-19T12:36:05.721Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -106,8 +106,8 @@
     {
       "name": "community-marketing",
       "description": "Design, launch and grow a community around a product - shared identity, value for members first, playbooks for starting from zero, growing, ambassadors and community-led support, choosing the platform and health metrics. Use for a Discord, Slack, forum or subreddit strategy.",
-      "author": "Corey Haines, adapted for HydraOps",
-      "version": "1.0.0",
+      "author": "Adapted for HydraOps; Corey Haines",
+      "version": "1.0.1",
       "tools": [
         "project_read",
         "recall",
@@ -122,7 +122,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "b17f17db16648522952847ba6e57e9179b9e5ce46c05f7aa1fe3b0db720823c4",
+          "sha256": "e63bf4db8f5b80f6c77cf87cce59eb4ca09ec1c5dfeed3a5f5f6f67402a26b2e",
           "size": 10859
         },
         {
@@ -135,8 +135,8 @@
     {
       "name": "competitors",
       "description": "Write competitor comparison and alternative pages - '[X] alternative', '[X] alternatives', 'us vs [X]', '[A] vs [B]' - with honest, sourced comparisons, one data file per competitor and SEO targeting. Use for 'alternative page', 'vs page' or 'comparison page'.",
-      "author": "Corey Haines, adapted for HydraOps",
-      "version": "1.0.0",
+      "author": "Adapted for HydraOps; Corey Haines",
+      "version": "1.0.1",
       "tools": [
         "project_read",
         "project_write",
@@ -152,7 +152,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "cbc516e9a0bb1bfc18c285db8dac39f06b7cbd76a2b9d8f8eae2f851c4081b72",
+          "sha256": "97aa7885558640bd41d66d0d6fb9592107c12b3bf5ef9f07bc7f798c38991530",
           "size": 12774
         },
         {
@@ -170,8 +170,8 @@
     {
       "name": "content-strategy",
       "description": "Plan what content to create - searchable versus shareable pieces, pillars and topic clusters, keyword research by buyer stage, sources of ideas, a scored priority list and a distribution plan. Use for 'content strategy', 'what should I write about', 'blog strategy', 'topic clusters' or 'editorial calendar'.",
-      "author": "Corey Haines, adapted for HydraOps",
-      "version": "1.0.0",
+      "author": "Adapted for HydraOps; Corey Haines",
+      "version": "1.0.1",
       "tools": [
         "project_read",
         "project_write",
@@ -188,7 +188,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "ac906c498a4101420476f0516b012ee45db8046ae150e3a05cf5f01bdc84f3f9",
+          "sha256": "83926da3a74882be9629bfe278a7a3313ec6a7dc34cc5f857afd548444e7c4a9",
           "size": 20343
         },
         {
@@ -206,8 +206,8 @@
     {
       "name": "customer-research",
       "description": "Customer research - analyze transcripts, surveys, reviews and support tickets, mine reviews and forums for what people say, plan interviews and surveys, and turn it into ranked themes and personas. Use for 'customer research', 'ICP research', 'voice of customer', 'analyze these interviews' or 'who is my customer'.",
-      "author": "Corey Haines, adapted for HydraOps",
-      "version": "1.0.0",
+      "author": "Adapted for HydraOps; Corey Haines",
+      "version": "1.0.1",
       "tools": [
         "project_read",
         "project_write",
@@ -224,7 +224,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "f7092149f0adc958bda1d92067c3f8aed01d0c0c164fd98345a29e56263c55c8",
+          "sha256": "e10ccb8d59f236006737616e720bf11593d7b19b56573950824f50fd05a11e63",
           "size": 15849
         },
         {
@@ -270,8 +270,8 @@
     {
       "name": "directory-submissions",
       "description": "Plan and track submissions of a product to startup, SaaS, AI, agent, MCP and review directories for backlinks and discovery - readiness check, tiers, a different description per directory type, a Product Hunt timeline, reviews on G2 and Capterra, and verifying each backlink. Use for 'submit to directories', 'launch directories' or 'get listed'.",
-      "author": "Corey Haines, adapted for HydraOps",
-      "version": "1.0.0",
+      "author": "Adapted for HydraOps; Corey Haines",
+      "version": "1.0.1",
       "tools": [
         "project_read",
         "project_write",
@@ -291,7 +291,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "0f3981199507592d85424c614b82bb3901d1ebab2209284b63636d8cbe1d1edb",
+          "sha256": "a877df68f9daa7e210c5ae1641f08c36fcad59ec8a448ceb239116d79dcb8b6d",
           "size": 28144
         },
         {
@@ -314,8 +314,8 @@
     {
       "name": "emails",
       "description": "Email sequences and lifecycle email - welcome, lead nurture, onboarding, re-engagement, win-back and campaigns - with timing, subject lines, one job per email and copy rules. Use for 'email sequence', 'drip campaign', 'nurture sequence', 'onboarding emails' or 'what emails should I send'. Not for cold outreach.",
-      "author": "Corey Haines, adapted for HydraOps",
-      "version": "1.0.0",
+      "author": "Adapted for HydraOps; Corey Haines",
+      "version": "1.0.1",
       "tools": [
         "project_read",
         "project_write",
@@ -331,7 +331,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "d5b21fd08314bc7179fa18205c841641bd685f4735143f8a71249db19edce949",
+          "sha256": "666ac4fd41d1a248bb1fe2ea74b2c91993f4a4fd2b38559710998ba75b79a863",
           "size": 11419
         },
         {
@@ -354,8 +354,8 @@
     {
       "name": "exa-search",
       "description": "Read before any web search or page read with the Exa tools - the query, how much to read, the sources. Covers when to search before answering, writing a query that describes the page wanted, how many results to ask for, when a passage is enough and when to read the page, reading several pages in one call, citing the pages used and saying when nothing was found. Use when a request needs current facts, outside sources, a page the user gave, or information about people, companies, news or publications. Needs the Exa connection.",
-      "author": "Exa Labs, adapted for HydraOps",
-      "version": "1.0.0",
+      "author": "Adapted for HydraOps; Exa Labs",
+      "version": "1.0.1",
       "tools": [
         "exa"
       ],
@@ -367,7 +367,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "c60bdb82317a6f4ee7c8847886b097ab685cfaf1a7bab70d42b867149f62b4e3",
+          "sha256": "a53d12f81e3741d4b0bdce13a2022d2e09dc0641e5eaea702b902e45022a8bbc",
           "size": 4610
         }
       ]
@@ -425,8 +425,8 @@
     {
       "name": "marketing-ideas",
       "description": "A library of 139 marketing ideas for a software product, picked by stage, budget and timeline, with the top ideas for common situations (leads fast, low budget, building authority). Use for 'marketing ideas', 'growth ideas', 'how do I market this' or 'ways to promote'.",
-      "author": "Corey Haines, adapted for HydraOps",
-      "version": "1.0.0",
+      "author": "Adapted for HydraOps; Corey Haines",
+      "version": "1.0.1",
       "tools": [
         "project_read",
         "recall"
@@ -439,7 +439,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "329fa0f32d24bcc5331258db933055b4a496f42d339c1e0942d58ba7614e640b",
+          "sha256": "4e91a247821c4a42fe0a7399a65ffb976922e9c342eaa177de1e9f4813736311",
           "size": 6350
         },
         {
@@ -457,8 +457,8 @@
     {
       "name": "product-marketing",
       "description": "Create and maintain the product marketing context - the one document that says what the product is, who it is for, the competition, objections, customer language and brand voice - which the other marketing skills read before asking. Use for positioning, target audience, ICP or 'set up my marketing context'.",
-      "author": "Corey Haines, adapted for HydraOps",
-      "version": "1.0.0",
+      "author": "Adapted for HydraOps; Corey Haines",
+      "version": "1.0.1",
       "tools": [
         "project_read",
         "project_write",
@@ -474,7 +474,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "1f2ff05276ef19fdb9d71a7879cd9fcac330951883aee66b5c0b883ab24f0710",
+          "sha256": "57d6062e0c2c4af842ea51c90cd7517f6643a1e397f9f1c6ec8da8b8379f11a0",
           "size": 15649
         },
         {
@@ -487,8 +487,8 @@
     {
       "name": "public-relations",
       "description": "Earned media for software products (not pull requests) - when PR is worth it, story angles, finding and pitching journalists, newsjacking, press page and media kit, podcast guest prep, statements and crisis communications. Use for 'press', 'press release', 'pitch a journalist', 'get featured' or 'podcast guest'.",
-      "author": "Corey Haines, adapted for HydraOps",
-      "version": "1.0.0",
+      "author": "Adapted for HydraOps; Corey Haines",
+      "version": "1.0.1",
       "tools": [
         "project_read",
         "project_write",
@@ -507,7 +507,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "08d23d9da9e4b0d5e4f996151e861dcad74968c8c4738e4a5ece519e7cc033c5",
+          "sha256": "2b361bef59354f02f879489ea6f75a23d2863c47f1f5c2aaf466b05e35f69b64",
           "size": 11416
         },
         {

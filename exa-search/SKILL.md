@@ -3,8 +3,8 @@ name: exa-search
 description: Read before any web search or page read with the Exa tools - the query, how much to read, the sources. Covers when to search before answering, writing a query that describes the page wanted, how many results to ask for, when a passage is enough and when to read the page, reading several pages in one call, citing the pages used and saying when nothing was found. Use when a request needs current facts, outside sources, a page the user gave, or information about people, companies, news or publications. Needs the Exa connection.
 license: MIT
 metadata:
-  author: Exa Labs, adapted for HydraOps
-  version: 1.0.0
+  author: Adapted for HydraOps; Exa Labs
+  version: 1.0.1
   upstream: exa-mcp-server@54b04a6 (skills/search)
   tools: [exa]
 ---
