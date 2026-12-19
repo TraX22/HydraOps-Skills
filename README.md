@@ -157,6 +157,9 @@ metadata:
 ---
 ```
 
+A skill adapted from someone else's work says so in `author`, with the original author after
+it: `author: Adapted for HydraOps; <original author>`.
+
 Agents only see each skill's name and description until they need it, then read
 `SKILL.md`, then individual reference files. That keeps the context small.
 

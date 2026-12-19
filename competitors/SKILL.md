@@ -3,8 +3,8 @@ name: competitors
 description: Write competitor comparison and alternative pages - '[X] alternative', '[X] alternatives', 'us vs [X]', '[A] vs [B]' - with honest, sourced comparisons, one data file per competitor and SEO targeting. Use for 'alternative page', 'vs page' or 'comparison page'.
 license: MIT
 metadata:
-  author: Corey Haines, adapted for HydraOps
-  version: 1.0.0
+  author: Adapted for HydraOps; Corey Haines
+  version: 1.0.1
   upstream: 2.3.0
   tools: [project_read, project_write, recall, web_search, fetch_url]
 ---

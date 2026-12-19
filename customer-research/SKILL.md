@@ -3,8 +3,8 @@ name: customer-research
 description: Customer research - analyze transcripts, surveys, reviews and support tickets, mine reviews and forums for what people say, plan interviews and surveys, and turn it into ranked themes and personas. Use for 'customer research', 'ICP research', 'voice of customer', 'analyze these interviews' or 'who is my customer'.
 license: MIT
 metadata:
-  author: Corey Haines, adapted for HydraOps
-  version: 1.0.0
+  author: Adapted for HydraOps; Corey Haines
+  version: 1.0.1
   upstream: 2.0.5
   tools: [project_read, project_write, recall, web_search, fetch_url, youtube_transcript]
 ---

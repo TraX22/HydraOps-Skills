@@ -3,8 +3,8 @@ name: product-marketing
 description: Create and maintain the product marketing context - the one document that says what the product is, who it is for, the competition, objections, customer language and brand voice - which the other marketing skills read before asking. Use for positioning, target audience, ICP or 'set up my marketing context'.
 license: MIT
 metadata:
-  author: Corey Haines, adapted for HydraOps
-  version: 1.0.0
+  author: Adapted for HydraOps; Corey Haines
+  version: 1.0.1
   upstream: 2.2.0
   tools: [project_read, project_write, fetch_url, recall, remember]
 ---
