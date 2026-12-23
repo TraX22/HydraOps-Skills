@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-19T14:48:08.836Z",
+  "generatedAt": "2026-12-23T13:53:19.869Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -974,7 +974,7 @@
       "id": "searxng",
       "name": "SearXNG",
       "description": "A search engine of your own for the agents: it asks several search engines at once and has no limit on how many searches. Once installed, web_search looks here.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "license": "AGPL-3.0-or-later",
       "sizeMB": 100,
       "internet": "web",
@@ -982,18 +982,18 @@
       "files": [
         {
           "path": "README.md",
-          "sha256": "1e463ea5fa5b5aa0aa53a005040d568d6826569e07abc142ae77748d186b7b0d",
-          "size": 2132
+          "sha256": "ee05fb5528521889b92b59343c3f2da4381794e6acb87eac1981e04e23eedd23",
+          "size": 2211
         },
         {
           "path": "service.json",
-          "sha256": "d35f5a89c185348f1d8e9c623089fd537eda8b1ce2cb3c4457bbb2576f8bfb8a",
+          "sha256": "a011eb813d31682ff2850ec221e919f62fe92058c44e5254dc9db19b24ecb97c",
           "size": 898
         },
         {
           "path": "settings.yml",
-          "sha256": "61937e36714e92e847d8b86c88ee1824e7ddb27cb9a8445a76d3e3724597638f",
-          "size": 871
+          "sha256": "442038a8229e5e3563350f57cf19de1e165d5273383e15791526d63756980efb",
+          "size": 1385
         }
       ]
     }
