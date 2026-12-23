@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-23T13:53:19.869Z",
+  "generatedAt": "2026-12-23T15:13:45.982Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -850,6 +850,26 @@
           "path": "preset.json",
           "sha256": "51a04e8f3ac9435fca50369b3e51548ee99ed2b88fb411b8e7a08c3cc8287f5e",
           "size": 1330
+        }
+      ]
+    },
+    {
+      "name": "microsoft-learn",
+      "title": "Microsoft Learn",
+      "description": "Microsoft's official documentation through Microsoft Learn's own server: the agent searches the documentation of Azure, .NET, Windows, Microsoft 365 and the rest, finds code samples and reads a whole page. No key and no account.",
+      "version": "1.0.0",
+      "launcher": "none",
+      "toolCount": 3,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "664765764fb9596ebefcb7485a9aed8c09d121313311f3537678fb6ad5b67865",
+          "size": 1638
+        },
+        {
+          "path": "preset.json",
+          "sha256": "40cbbbb46e336b9c8f72e179f96eded58c586f407ccb891af5116bca6ec521f9",
+          "size": 1248
         }
       ]
     },
