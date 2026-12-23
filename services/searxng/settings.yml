@@ -1,5 +1,17 @@
 # SearXNG as HydraOps runs it: for the agents on this computer, not a public instance.
-use_default_settings: true
+use_default_settings:
+  engines:
+    # Engines that cannot work here are left out, so they are not loaded and write no error at
+    # every start. Wikipedia, Wikidata and OpenStreetMap refuse to load without a contact
+    # address of whoever runs the instance (general.contact_url), which they send with each
+    # request; a recipe for everyone has none to give. Ahmia and Torch search the Tor network,
+    # which this service cannot reach.
+    remove:
+      - wikipedia
+      - wikidata
+      - openstreetmap
+      - ahmia
+      - torch
 
 general:
   instance_name: "HydraOps search"
