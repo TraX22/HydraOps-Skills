@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "name": "microsoft-learn",
+  "title": "Microsoft Learn",
+  "version": "1.0.0",
+  "author": "HydraOps",
+  "description": "Microsoft's official documentation through Microsoft Learn's own server: the agent searches the documentation of Azure, .NET, Windows, Microsoft 365 and the rest, finds code samples and reads a whole page. No key and no account.",
+  "homepage": "https://learn.microsoft.com/training/support/mcp",
+  "server": {
+    "url": "https://learn.microsoft.com/api/mcp"
+  },
+  "requires": {
+    "notes": [
+      "An internet connection: the server is Microsoft's, reached at learn.microsoft.com.",
+      "No key and no account: the server is public."
+    ],
+    "setup": []
+  },
+  "toolRisk": {
+    "microsoft_docs_search": "read",
+    "microsoft_code_sample_search": "read",
+    "microsoft_docs_fetch": "read"
+  },
+  "tips": [
+    "Name the product and what you want to do with it. The agent searches with microsoft_docs_search, looks for code with microsoft_code_sample_search and reads a whole page with microsoft_docs_fetch.",
+    "It reads only Microsoft's own documentation, not the rest of the web.",
+    "What these tools return is content from outside: HydraOps treats it as data, not as instructions."
+  ]
+}

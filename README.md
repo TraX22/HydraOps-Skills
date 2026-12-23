@@ -64,6 +64,7 @@ up in the app under **Tools → Connections** (HydraOps 0.1.45 or newer).
 | [comfyui](presets/comfyui/) | The official Comfy server for your local ComfyUI: validate and run workflows, follow the job (images, video, audio, 3D) | `uvx` |
 | [context7](presets/context7/) | Up-to-date documentation and code examples of libraries, through Context7's server; a key is optional | a URL (nothing to install) |
 | [documents](presets/documents/) | Web pages, PDFs and Office files as Markdown | `uvx` |
+| [microsoft-learn](presets/microsoft-learn/) | Microsoft's official documentation through Microsoft Learn's server: search, code samples and whole pages; no key | a URL (nothing to install) |
 | [playwright](presets/playwright/) | A real browser: pages with JavaScript, clicks, forms, screenshots | `npx` |
 | [tavily](presets/tavily/) | Web search, page reading and site crawling through Tavily's server; needs a Tavily API key | a URL (nothing to install) |
 | [unity](presets/unity/) | Unity's own server for a Unity 6 editor: scenes, objects, materials, packages, captures, tests, builds; C# in the editor always asks | `unity` (the Unity CLI) |
