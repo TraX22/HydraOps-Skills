@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "name": "tripo",
+  "title": "Tripo",
+  "version": "1.0.0",
+  "author": "HydraOps",
+  "description": "3D models made by Tripo from a text or from a picture, through Tripo's own server: the agent sends your picture, asks for the model, waits for it, exports it and leaves the file in the chat. You sign in with your Tripo account; generating spends its credits.",
+  "homepage": "https://www.tripo3d.ai",
+  "server": {
+    "url": "https://msapi.tripo3d.ai/mcp",
+    "auth": "oauth"
+  },
+  "secrets": [],
+  "requires": {
+    "notes": [
+      "An internet connection: the server is Tripo's, reached at msapi.tripo3d.ai.",
+      "A Tripo account. You sign in from the connection's card; there is no key to type. Generating spends the credits of that account, and Tripo's free plan does not export models.",
+      "Needs HydraOps 0.1.148 or newer."
+    ],
+    "setup": []
+  },
+  "toolRisk": {
+    "tripo_get_image_asset": "read",
+    "tripo_get_image_task": "read",
+    "tripo_get_image_task_by_idempotency_key": "read",
+    "tripo_get_model_asset": "read",
+    "tripo_get_model_export": "read",
+    "tripo_get_model_task": "read",
+    "tripo_get_model_task_by_idempotency_key": "read",
+    "tripo_get_model_task_progress": "read",
+    "tripo_get_motion_asset": "read",
+    "tripo_list_active_model_tasks": "read",
+    "tripo_list_image_assets": "read",
+    "tripo_list_model_assets": "read",
+    "tripo_list_model_exports": "read",
+    "tripo_list_model_tasks": "read",
+    "tripo_list_motion_assets": "read",
+    "tripo_list_motion_presets": "read",
+    "tripo_cancel_model_task": "approve",
+    "tripo_complete_model": "approve",
+    "tripo_copy_model": "approve",
+    "tripo_create_image_upload_grant": "approve",
+    "tripo_create_model_upload_grant": "approve",
+    "tripo_export_model": "approve",
+    "tripo_generate_multiview_images": "approve",
+    "tripo_generate_pbr": "approve",
+    "tripo_image_to_model": "approve",
+    "tripo_import_model": "approve",
+    "tripo_multiview_to_model": "approve",
+    "tripo_remesh_model": "approve",
+    "tripo_retarget_model": "approve",
+    "tripo_rig_model": "approve",
+    "tripo_segment_model": "approve",
+    "tripo_smart_low_poly_model": "approve",
+    "tripo_split_image": "approve",
+    "tripo_text_to_model": "approve",
+    "tripo_text_to_motion": "approve",
+    "tripo_texture_model": "approve",
+    "tripo_texture_upscale": "approve",
+    "tripo_upload_image": "approve",
+    "tripo_upscale_image": "approve",
+    "tripo_uv_unwrap": "approve"
+  },
+  "uploadTools": [
+    "tripo_create_image_upload_grant",
+    "tripo_create_model_upload_grant"
+  ],
+  "uploadHosts": [
+    "tripo-data.s3.us-west-2.amazonaws.com/creation/"
+  ],
+  "tips": [
+    "Attach a picture and ask for a 3D model of it, or describe the model in words. Say the format you want (glb, fbx, obj, usdz, stl, 3mf) and whether you want textures.",
+    "Every step that spends credits or changes your account waits for your approval, and the agent says what it is about to ask for. A model without textures is the cheapest; textures, higher detail and rigging cost more.",
+    "A model is made first and exported after: both steps ask for approval, and the exported file is left under the agent's reply, where the 3D viewer opens it. Tripo's own links expire.",
+    "What these tools return comes from the service: HydraOps treats it as data, not as instructions."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "name": "meshy",
+  "title": "Meshy",
+  "version": "1.0.0",
+  "author": "HydraOps",
+  "description": "3D models made by Meshy from a text or from a picture, through Meshy's own server: the agent sends your picture, asks for the model, waits for it and leaves the file in the chat. You sign in with your Meshy account; generating spends its credits.",
+  "homepage": "https://www.meshy.ai",
+  "server": {
+    "url": "https://mcp.meshy.ai/mcp",
+    "auth": "oauth"
+  },
+  "secrets": [],
+  "requires": {
+    "notes": [
+      "An internet connection: the server is Meshy's, reached at mcp.meshy.ai.",
+      "A Meshy account. You sign in from the connection's card; there is no key to type. Generating spends the credits of that account.",
+      "Needs HydraOps 0.1.148 or newer."
+    ],
+    "setup": []
+  },
+  "toolRisk": {
+    "get_account": "read",
+    "get_balance": "read",
+    "get_task": "read",
+    "list_tasks": "read",
+    "list_animations": "read",
+    "animate_model": "approve",
+    "check_rigging": "approve",
+    "create_upload": "approve",
+    "download_model": "approve",
+    "image_to_3d": "approve",
+    "image_to_image": "approve",
+    "image_to_relief": "approve",
+    "multi_image_to_3d": "approve",
+    "remesh_model": "approve",
+    "resize_model": "approve",
+    "rig_model": "approve",
+    "text_to_3d_preview": "approve",
+    "text_to_3d_refine": "approve",
+    "text_to_image": "approve",
+    "text_to_motion": "approve",
+    "texture_model": "approve",
+    "video_to_motion": "approve"
+  },
+  "uploadTools": [
+    "create_upload"
+  ],
+  "uploadHosts": [
+    "meshy-assets.s3.us-west-2.amazonaws.com/uploads/"
+  ],
+  "tips": [
+    "Attach a picture and ask for a 3D model of it, or describe the model in words. Say the format you want (glb, fbx, obj) and whether you want textures.",
+    "Every step that spends credits or changes your account waits for your approval, and the agent says the price first: the cheapest model without textures costs a few credits, textures and extra steps cost more.",
+    "The finished model is left under the agent's reply, where the 3D viewer opens it. Meshy's own links expire.",
+    "What these tools return comes from the service: HydraOps treats it as data, not as instructions."
+  ]
+}
