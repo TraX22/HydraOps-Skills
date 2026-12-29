@@ -3,7 +3,7 @@
 3D models for the agents through [Tripo](https://www.tripo3d.ai): from a text or from a picture of yours, the agent asks Tripo for the model, waits for it and leaves the file in the chat.
 
 - Server: Tripo's own, reached at `https://msapi.tripo3d.ai/mcp`. Nothing is installed or started on your computer.
-- Needs HydraOps 0.1.148 or newer (the first version that sends a file to, and saves one from, a connection).
+- Needs HydraOps 0.1.149 or newer.
 
 ## Signing in
 
@@ -31,6 +31,6 @@ Tripo may offer other tools than these. HydraOps does not know what a tool it wa
 
 ## Giving it to an agent
 
-Add `tripo` and `connection_file` to the agent's tools (Agents → Tools). Then attach a picture and ask:
+Add `tripo` to the agent's tools (Agents → Tools). The tool that sends your picture and saves the model, `connection_file`, comes with the connection. Then attach a picture and ask:
 
 > Make a 3D model of this picture with Tripo and leave it here in glb. Use the cheapest option, without textures.

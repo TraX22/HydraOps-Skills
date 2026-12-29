@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-28T18:22:42.600Z",
+  "generatedAt": "2026-12-29T13:50:11.629Z",
   "skills": [
     {
       "name": "blender-game-export",
@@ -857,18 +857,18 @@
       "name": "meshy",
       "title": "Meshy",
       "description": "3D models made by Meshy from a text or from a picture, through Meshy's own server: the agent sends your picture, asks for the model, waits for it and leaves the file in the chat. You sign in with your Meshy account; generating spends its credits.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "launcher": "none",
       "toolCount": 22,
       "files": [
         {
           "path": "README.md",
-          "sha256": "b593e5b8b6521cb036075134abb13da7472abe3790ed298afa9c9e14b31ad8b0",
-          "size": 2585
+          "sha256": "ab6621a2ccdc8330fe7a67fa7e101d6f8023f5209504070ae9cd4bcb1eaf98b2",
+          "size": 2588
         },
         {
           "path": "preset.json",
-          "sha256": "a4fb1c0e096b341901fa9e674dec40f3a93cb8ae6daa23d0fb2b9e043eb92822",
+          "sha256": "22170af5abbc7bedf8c5e538b2f9f8b7afda247f86652200e41d5fccb6d114f7",
           "size": 2264
         }
       ]
@@ -937,18 +937,18 @@
       "name": "tripo",
       "title": "Tripo",
       "description": "3D models made by Tripo from a text or from a picture, through Tripo's own server: the agent sends your picture, asks for the model, waits for it, exports it and leaves the file in the chat. You sign in with your Tripo account; generating spends its credits.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "launcher": "none",
       "toolCount": 40,
       "files": [
         {
           "path": "README.md",
-          "sha256": "0f3227ea1b02961f7d359bc4bbb424f059c35eb804245d6ca42c12227ed42311",
-          "size": 3405
+          "sha256": "e4443fee9f27476e05c0fe3306bfb4f0f52298f28ebd29a281c456b02318cb67",
+          "size": 3408
         },
         {
           "path": "preset.json",
-          "sha256": "1f07f39b83c88e54ce8bc5455c674baf51043b88c7eac27a1733fbb710dd9d4f",
+          "sha256": "a8c4ccdd307cb24e2f954096e339755dbc9a61ff5ca04bc281d663bcfce31d41",
           "size": 3406
         }
       ]

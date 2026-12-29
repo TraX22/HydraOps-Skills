@@ -3,7 +3,7 @@
 3D models for the agents through [Meshy](https://www.meshy.ai): from a text or from a picture of yours, the agent asks Meshy for the model, waits for it and leaves the file in the chat.
 
 - Server: Meshy's own, reached at `https://mcp.meshy.ai/mcp`. Nothing is installed or started on your computer.
-- Needs HydraOps 0.1.148 or newer (the first version that sends a file to, and saves one from, a connection).
+- Needs HydraOps 0.1.149 or newer.
 
 ## Signing in
 
@@ -29,6 +29,6 @@ Meshy may offer other tools than these. HydraOps does not know what a tool it wa
 
 ## Giving it to an agent
 
-Add `meshy` and `connection_file` to the agent's tools (Agents → Tools). Then attach a picture and ask:
+Add `meshy` to the agent's tools (Agents → Tools). The tool that sends your picture and saves the model, `connection_file`, comes with the connection. Then attach a picture and ask:
 
 > Make a 3D model of this picture with Meshy and leave it here in glb. Use the cheapest option, without textures.
