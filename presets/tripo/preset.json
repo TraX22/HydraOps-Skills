@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "tripo",
   "title": "Tripo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "HydraOps",
   "description": "3D models made by Tripo from a text or from a picture, through Tripo's own server: the agent sends your picture, asks for the model, waits for it, exports it and leaves the file in the chat. You sign in with your Tripo account; generating spends its credits.",
   "homepage": "https://www.tripo3d.ai",
@@ -15,7 +15,7 @@
     "notes": [
       "An internet connection: the server is Tripo's, reached at msapi.tripo3d.ai.",
       "A Tripo account. You sign in from the connection's card; there is no key to type. Generating spends the credits of that account, and Tripo's free plan does not export models.",
-      "Needs HydraOps 0.1.148 or newer."
+      "Needs HydraOps 0.1.149 or newer."
     ],
     "setup": []
   },
