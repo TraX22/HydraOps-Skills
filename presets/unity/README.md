@@ -17,6 +17,15 @@ The server is started as `unity mcp --project-path <UNITY_PROJECT>`. The value c
 
 Updating the connection keeps the value.
 
+## In the chat of a HydraOps project
+
+From HydraOps 0.1.152, in the chat of a [project](https://github.com/TraX22/HydraOps/blob/main/docs/en/16-projects.md) whose folder is a Unity project (it has `ProjectSettings/ProjectVersion.txt` in its root), the connection is started for **that folder**, whatever `UNITY_PROJECT` says. The agent talks to the editor open on the project of the chat, and two projects with their two editors open work at the same time, each chat with its own. The project's settings list the connection under *Connections on this project*.
+
+- The Unity project must be the root of the HydraOps project's folder, not a subfolder of it.
+- What the Unity tools do is done at once in your folder, where the editor is open: it does not wait for you to accept it, and discarding does not undo it. What the agent writes with the project's tools (a script, for instance) stays in its copy, so the editor does not see it until you accept.
+- Outside a project's chat, and in a project whose folder is not a Unity project, `UNITY_PROJECT` decides, as above.
+- An older HydraOps installs this connection the same and ignores this part.
+
 ## Giving it to an agent
 
 One line in the agent's tools gives it the whole connection:
@@ -48,5 +57,5 @@ A capture returned inline (`capture_scene_view` without `save_path`) is handed t
 
 ## Known limits
 
-- One editor per connection: with several projects open and `UNITY_PROJECT` empty, the CLI picks one. Set the folder.
+- Outside the chat of a project, one editor per connection: with several projects open and `UNITY_PROJECT` empty, the CLI picks one. Set the folder, or work in a HydraOps project on each.
 - A wait longer than the connection's tool timeout (5 minutes) is cut off; the editor keeps waiting. For long work, start it with `job_start` and read it with `job_wait` or `job_status`.
