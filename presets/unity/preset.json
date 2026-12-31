@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "unity",
   "title": "Unity",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "author": "HydraOps",
   "description": "Unity's own MCP server (the Unity CLI with the Unity Pipeline package) for a Unity 6 editor open on this computer: build scenes, create and place objects, set components and materials, manage packages, capture the Scene and Game views and any editor window, read the console, profile, run tests and builds. The tools that run or write code inside the editor, or start any command, wait for your approval on every call.",
   "homepage": "https://docs.unity.com/en-us/unity-cli/use-unity-cli",
@@ -16,7 +16,8 @@
     "env": {
       "UNITY_PROJECT": ""
     },
-    "toolTimeoutSeconds": 300
+    "toolTimeoutSeconds": 300,
+    "projectFolder": { "env": "UNITY_PROJECT", "marker": "ProjectSettings/ProjectVersion.txt" }
   },
   "requires": {
     "notes": [
