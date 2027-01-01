@@ -26,6 +26,7 @@ You can install these skills from inside the app (**Tools → Skills**) or copy 
 | [blender-low-poly](blender-low-poly/) | Stylized low-poly models and dioramas: facets, palette materials, chunky proportions, sun-and-sky light |
 | [blender-game-export](blender-game-export/) | Preparing a Blender model and exporting GLB or FBX for Unity, Godot, Unreal or the web |
 | [comfyui-image-to-3d](comfyui-image-to-3d/) | An image turned into a 3D model with your local ComfyUI: which saved workflow to use, lighter models, an honest report (needs the ComfyUI connection) |
+| [unity-new-project](unity-new-project/) | Creating a Unity project inside a HydraOps project whose folder already exists: made in a temporary folder with Unity's CLI, brought in as a change to accept, nothing left in Unity Hub or on the disk |
 | [unity-scene-assembly](unity-scene-assembly/) | Assembling scenes in Unity from the prefabs the project already has: measured placement, tidy roots, a review camera and a capture in the chat (needs the Unity connection) |
 | [unity-prefab-edit](unity-prefab-edit/) | Changing what a prefab is in Unity: a variant of a pack's piece, a default scale, a collider or component, a material, and swapping the copies in a scene (needs the Unity connection) |
 | [social-x](social-x/) | Posts, threads and replies for X; reading, engaging, messages, lists and trends on the connected accounts |
